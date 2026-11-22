@@ -1,12 +1,12 @@
-# FRAGILITY METRICS v14.9.0
+# FRAGILITY METRICS v14.10.0
 ## The Fragility-Robustness Framework: Unified Metrics for Statistical Evidence Quality Across Discrete and Continuous Outcome Types
 **Thomas F. Heston**
 *Department of Family Medicine, University of Washington, Seattle, WA, USA*
 *Department of Medical Education and Clinical Sciences, Washington State University, Spokane, WA, USA*
 **ORCID:** [0000-0002-5655-2512](https://orcid.org/0000-0002-5655-2512)
-**Version:** 14.9.0
+**Version:** 14.10.0
 
-**Date:** November 18, 2026
+**Date:** November 19, 2026
 ---
 ## Abstract
 A p-value of 0.049 and a p-value of 0.0001 are both reported as 'statistically significant'—but they represent vastly different levels of evidence quality. The p–fr–nb framework fixes this. Instead of reporting p-values alone ("partial evidence"), we propose complete statistical evidence, defined as the triplet p–fr–nb: the p-value (significance), a native fragility quotient fr (classification stability), and a neutrality-boundary robustness metric nb (distance from therapeutic neutrality).
@@ -345,6 +345,8 @@ b) Single-rater agreement vs chance (p₀ = 0.5) or another target benchmark whe
 
 ### Distance-to-Critical-Value Family (§3.7–3.12)
 Sections §3.7–3.12 are one construct — the bounded distance from the test statistic to its α = 0.05 critical value, fr = δ/(1 + δ) with δ = |stat − crit| — instantiated per design: continuous (CFQ), multi-group (ANOVA-FQ), correlation (ZFQ), ordinal (OFQ), survival (SFQ), and a generic Wald fallback for designs without a native metric (WFQ). The umbrella is conceptual; the per-design instances below are what you compute.
+
+**Preliminary fragility band for the distance-to-critical-value family (tentative, v14.10.0).** For CFQ, ANOVA-FQ, ZFQ, OFQ, SFQ, and WFQ, a result is classified **unstable** when **fr < 0.5** and **stable** when **fr ≥ 0.5**. Reasoning: fr = δ/(1 + δ), so fr < 0.5 is equivalent to δ < 1. An unstable result lies within one standard error of the critical value (a shift of less than 1 SE reverses the classification); a stable result lies at least 1 SE from it. The cutoff is a declared, preliminary convention, not an empirically calibrated value, and is revisable as reference distributions accumulate. It applies within this family only and is not on the GFQ scale.
 
 ### 3.7 CFQ — Continuous Fragility Quotient ⭐
 **Application**: trials comparing two continuous outcomes where m₁, m₂, s₁, s₂, n₁, n₂ are all known.
@@ -910,7 +912,9 @@ Thresholds are recommendations and still require empirical validation and should
 
 The two conditions cover disjoint cases: GFI = 1 with GFQ ≥ 0.01 occurs exactly when N ≤ 100.
 
-The band is stated for GFQ, the recommended default quotient for 2×2 tables (§3.3). Native quotients for other designs are not on the GFQ scale and are still interpreted qualitatively — lower = less stable, higher = more stable — within each design family.
+The band is stated for GFQ, the recommended default quotient for 2×2 tables (§3.3). Native quotients for other designs are not on the GFQ scale and are interpreted within each design family.
+
+**Preliminary fragility band for the distance-to-critical-value family (tentative, v14.10.0).** For CFQ, ANOVA-FQ, ZFQ, OFQ, SFQ, and WFQ, a result is classified **unstable** when **fr < 0.5** and **stable** when **fr ≥ 0.5**. Reasoning: fr = δ/(1 + δ), so fr < 0.5 is equivalent to δ < 1. An unstable result lies within one standard error of the critical value (a shift of less than 1 SE reverses the classification); a stable result lies at least 1 SE from it. The cutoff is a declared, preliminary convention, not an empirically calibrated value, and is revisable as reference distributions accumulate. It applies within this family only and is not on the GFQ scale. Native quotients outside that family and outside GFQ remain qualitative — lower = less stable, higher = more stable.
 
 #### Behavior at very large N (fixed proportions)
 
@@ -1226,6 +1230,12 @@ Source of the level-of-decision requirement for a MID: a change negligible for a
 Defines the Walsh FI and the canonical toggle rule on which MFQ is based.  
 
 ### Changelog
+
+**Version 14.10.0** (November 19, 2026)
+
+- **Added a preliminary (tentative) fragility band for the distance-to-critical-value family** (CFQ, ANOVA-FQ, ZFQ, OFQ, SFQ, WFQ): unstable when fr < 0.5, stable when fr ≥ 0.5. Reasoning: fr = δ/(1 + δ), so the cut is δ = 1; unstable results lie within 1 SE of the critical value, stable results at least 1 SE from it. Declared convention, not empirically calibrated; revisable.
+- Edited: Distance-to-Critical-Value Family intro (§3.7–3.12), Part VIII Fragility Quotients band text. Companion glossary updated to match.
+- No metric formula, nb band, pairing, or computed value changed. The GFQ band is unchanged.
 
 **Version 14.9.0** (November 18, 2026)
 
