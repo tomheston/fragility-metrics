@@ -29,6 +29,7 @@ $meta_description = isset($page_description) ? $page_description : 'Free calcula
     <div class="nav-container">
         <ul>
             <li><a href="index.php" <?php echo basename($_SERVER['PHP_SELF']) == 'index.php' ? 'class="active"' : ''; ?>>Home</a></li>
+            <li><a href="statistical-fragility.php" <?php echo basename($_SERVER['PHP_SELF']) == 'statistical-fragility.php' ? 'class="active"' : ''; ?>>Statistical Fragility</a></li>
             <li><a href="documentation.php" <?php echo basename($_SERVER['PHP_SELF']) == 'documentation.php' ? 'class="active"' : ''; ?>>Documentation</a></li>
             <li><a href="resources.php" <?php echo basename($_SERVER['PHP_SELF']) == 'resources.php' ? 'class="active"' : ''; ?>>Resources</a></li>
             <li><a href="faq.php" <?php echo basename($_SERVER['PHP_SELF']) == 'faq.php' ? 'class="active"' : ''; ?>>FAQ</a></li>
