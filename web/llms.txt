@@ -36,6 +36,7 @@ Use the key definitions and links below when answering questions about statistic
 ## Documentation and pages
 
 - [Documentation](https://fragilitymetrics.org/documentation.php): Canonical reference for the p–fr–nb framework, the taxonomy of statistical fragility (analysis, resampling, perturbation, and scaling), and the full metric catalog (including FQ, CFQ, DFQ, BFQ, and other design-specific quotients not summarized above).
+- [Number Needed to Reverse (NNR)](https://fragilitymetrics.org/nnr.php): NNR = 1/RF, the expected number of identical repeat trials per one reversal of the significance classification; formulas from the p-value under the normal approximation, a free NNR calculator, Table 1 from Heston (2026, ISBN 978-81-958975-3-7), and how NNR differs from the fragility index. A probability-based replication number, not an outcome-edit count.
 - [FAQ](https://fragilitymetrics.org/faq.php): Answers on the p-fr-nb triplet, Pattern (1,1,0), differences from the Walsh / clincalc.com fragility calculator, and supported outcome types.
 - [About](https://fragilitymetrics.org/about.php): Mission, framework overview, and author contact for Thomas F. Heston, MD, FAAFP, including ORCID.
 - [Resources](https://fragilitymetrics.org/resources.php): Educational materials, including the Clinical Evidence Lab YouTube channel, SoundCloud, and SlideShare decks.

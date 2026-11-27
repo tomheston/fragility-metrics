@@ -65,6 +65,7 @@ include 'includes/header.php';
     </ul>
     <p>Only when all three dimensions align do you have truly convincing, replication-ready evidence. Clinical decisions also need the absolute effect size, such as the absolute risk reduction or number needed to treat: the triplet plus effect size is complete evidence.</p>
     <p>The calculator also reports <strong>resampling fragility</strong> — the probability that the significance classification would reverse in a new sample of the same size under a stated replication model — as its own output category. Resampling fragility is a form of data fragility, but because it depends on a replication model it sits outside the model-free p–fr–nb triplet.</p>
+    <p>To turn a p-value into the expected number of identical repeat trials per one reversal of significance, use the <a href="nnr.php">Number Needed to Reverse (NNR) calculator</a>.</p>
 </article>
 <p><a href="statistical-fragility.php">What is statistical fragility?</a> — a guide to the p–fr–nb framework, the fragility index, and how to report complete statistical evidence.</p>
 <p><a href="documentation.php" role="button">Read Full Documentation</a></p>
@@ -148,6 +149,24 @@ include 'includes/header.php';
           "termCode": "NDI",
           "name": "Neutrality Distance Index (NDI)",
           "description": "Integer counterpart to the Risk Quotient: the minimum number of coupled fixed-margin moves needed to bring a 2x2 table to the point closest to RR = 1, computed as round(|ad - bc| / N) and clamped to reachability. Test-independent count form of robustness.",
+          "inDefinedTermSet": { "@id": "https://fragilitymetrics.org/documentation.php#terms" }
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://fragilitymetrics.org/nnr.php#rf",
+          "termCode": "RF",
+          "name": "Resampling fragility (RF)",
+          "url": "https://fragilitymetrics.org/nnr.php#rf",
+          "description": "The estimated probability that the original significance classification would reverse in a new sample of the same size drawn under a specified data-generating process, with the analysis and significance threshold held fixed. Recognized in the taxonomy of statistical fragility but outside the operational p–fr–nb triplet. A reversal probability is not an outcome-edit count.",
+          "inDefinedTermSet": { "@id": "https://fragilitymetrics.org/documentation.php#terms" }
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://fragilitymetrics.org/nnr.php#nnr",
+          "termCode": "NNR",
+          "name": "Number Needed to Reverse (NNR)",
+          "url": "https://fragilitymetrics.org/nnr.php",
+          "description": "NNR = 1/RF: the number of identical repeat trials expected to produce one reversal of the significance classification. The replication analog of the number needed to treat; claim-symmetric and outside the operational p–fr–nb triplet. A probability-based replication number, not a count of edited outcomes.",
           "inDefinedTermSet": { "@id": "https://fragilitymetrics.org/documentation.php#terms" }
         }
       ]
