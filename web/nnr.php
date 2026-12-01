@@ -3,7 +3,7 @@
 // Landing page and calculator: Number Needed to Reverse (NNR) and resampling fragility (RF).
 // Source: Heston TF. Statistical Fragility and Robustness in Pharmaceutical Trials. In: Sahu P, ed.
 // Emerging Trends in Pharmaceutical Sciences and Clinical Studies, Vol 1, pp 64-72. ZenToks Publication; 2026. ISBN 978-81-958975-3-7.
-$page_title = 'Number Needed to Reverse (NNR) Calculator';
+$page_title = 'Number Needed to Reverse (NNR) in Clinical Trials: Calculator';
 $page_description = 'Number Needed to Reverse (NNR) = 1/RF: the expected number of identical repeat trials per one reversal of the significance classification. Free calculator from a p-value.';
 $canonical_url = 'https://fragilitymetrics.org/nnr.php';
 include 'includes/header.php';
@@ -16,7 +16,7 @@ include 'includes/header.php';
       "@type": "WebPage",
       "@id": "https://fragilitymetrics.org/nnr.php#webpage",
       "name": "Number Needed to Reverse (NNR) Calculator",
-      "headline": "Number Needed to Reverse (NNR)",
+      "headline": "Number Needed to Reverse (NNR) in clinical trials",
       "url": "https://fragilitymetrics.org/nnr.php",
       "description": "Number Needed to Reverse (NNR) = 1/RF: the expected number of identical repeat trials per one reversal of the significance classification. Free calculator from a p-value.",
       "inLanguage": "en",
@@ -215,7 +215,7 @@ include 'includes/header.php';
   .nnr-table-wrap td, .nnr-table-wrap th { text-align: center; }
 </style>
 
-<h1>Number Needed to Reverse (NNR)</h1>
+<h1>Number Needed to Reverse (NNR) in clinical trials</h1>
 
 <p id="definition" class="nnr-lead">The Number Needed to Reverse (NNR) is the expected number of identical repeat trials per one reversal of a trial's statistical significance classification. NNR = 1/RF, where resampling fragility (RF) is the probability that a same-size repeat trial reverses the classification. It is the replication analog of the number needed to treat, not a count of edited outcomes.</p>
 
