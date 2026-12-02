@@ -397,7 +397,7 @@ include 'includes/header.php';
 <p>Neither SFQ nor SRQ requires raw survival data, Kaplan-Meier curves, or censoring information. Calculate them with the free <a href="survival.php">survival calculator</a>.</p>
 
 <h2 id="nnr">What are resampling fragility and the Number Needed to Reverse (NNR)?</h2>
-<p>Resampling fragility (RF) is the estimated probability that the original significance classification would reverse in another sample of the same size under a specified data-generating process. NNR = 1/RF: the number of identical repeat trials expected to produce one reversal of the significance classification. It is the replication companion of the number needed to treat — no information beyond RF, a repackaging onto the scale of counted trials. Anchors include NNR = 2.0 at p = 0.05. NNR, like RF, sits outside the operational p–fr–nb triplet and is claim-symmetric. A reversal probability is not an outcome-edit count.</p>
+<p>Resampling fragility (RF) is the estimated probability that the original significance classification would reverse in another sample of the same size under a specified data-generating process. <a href="nnr.php">NNR</a> = 1/RF: the number of identical repeat trials expected to produce one reversal of the significance classification. It is the replication companion of the number needed to treat — no information beyond RF, a repackaging onto the scale of counted trials. Anchors include NNR = 2.0 at p = 0.05. NNR, like RF, sits outside the operational p–fr–nb triplet and is claim-symmetric. A reversal probability is not an outcome-edit count.</p>
 <p>Resampling fragility may be estimated by bootstrap resampling or Monte Carlo simulation under a specified or fitted population model, with the analysis and threshold held fixed. It concerns hypothetical samples and depends on the resampling procedure or population model. NNR is the replication companion of the number needed to treat only in that packaging: it is no information beyond RF, a repackaging onto the scale of counted trials.</p>
 <p>Anchors under the documentation's closed form: NNR = 2.0 at p = 0.05; 2.4 at p = 0.03; 3.7 at p = 0.01; 5.0 at p = 0.005; 10.9 at p = 0.001; 37 at p = 0.0001. For a significant baseline, NNR counts expected repeats until a nonsignificant result; for a nonsignificant baseline, the reverse. The 2×2 calculator reports resampling fragility as its own output category, not as the fr coordinate of the model-free p–fr–nb triplet.</p>
 
@@ -508,7 +508,7 @@ include 'includes/header.php';
             <td>A resampling-fragility output, outside the model-free p–fr–nb triplet</td>
         </tr>
         <tr>
-            <td id="nnr-term">NNR</td>
+            <td id="nnr-term"><a href="nnr.php">NNR</a></td>
             <td>1/RF: expected number of identical repeat trials until one reversal of significance. Not an outcome-edit count</td>
             <td>Expected number of trials (for example 2.0 at p = 0.05)</td>
             <td>A repackaging of RF onto the scale of counted trials; also outside the triplet</td>
