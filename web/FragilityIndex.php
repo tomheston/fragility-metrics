@@ -222,46 +222,92 @@ class FragilityIndex {
     }
     
     /**
-     * Large-N toggle scan. Steps both directions in lockstep (up then down at
-     * each step), so the first flip found is the minimum over the two
-     * directions, with ties going to 'up' exactly as the usort below does.
-     * Returns the same 'up' / 'down' shapes as stepsToFlip(); the direction
-     * that did not win is reported as not attained, which the caller never
-     * uses because only the minimum is reported.
+     * Large-N toggle search using O(log N) doubling + bisection in each
+     * direction (with a local check below the crossing for discrete edge
+     * cases), so even mega-trials with FI in the tens of thousands finish in
+     * milliseconds. Ties between 'up' and 'down' go to 'up', matching usort.
      */
     private static function fastScan($a, $b, $c, $d, $arm, $baseline_sig, $alpha) {
         $N = $a + $b + $c + $d;
         $R = $a + $b;
+        $R2 = $c + $d;
         $C0 = $a + $c;
-        $upMax = min(($arm === 'A') ? $b : $d, self::MAX_ITERATIONS);
-        $downMax = min(($arm === 'A') ? $a : $c, self::MAX_ITERATIONS);
-        $kMax = max($upMax, $downMax);
+        $upMax = ($arm === 'A') ? $b : $d;
+        $downMax = ($arm === 'A') ? $a : $c;
         $none = ['steps' => null, 'final_p' => null];
-        $deadline = microtime(true) + self::MAX_SECONDS;
 
-        for ($k = 1; $k <= $kMax; $k++) {
-            if (($k & 0xFF) === 0 && microtime(true) > $deadline) {
-                return ['timed_out' => true, 'scanned' => $k - 1, 'up' => $none, 'down' => $none];
+        $evalDir = function ($dir, $k) use ($a, $R, $C0, $N, $arm, $baseline_sig, $alpha) {
+            $s = ($dir === 'up') ? $k : -$k;
+            $x = ($arm === 'A') ? ($a + $s) : $a;
+            $C = $C0 + $s;
+            $sig = !GlobalFragilityIndex::acceptsMargins($x, $R, $C, $N, $alpha);
+            return $sig !== $baseline_sig;
+        };
+
+        $searchDir = function ($dir, $top) use ($a, $c, $R, $R2, $C0, $N, $arm, $baseline_sig, $evalDir) {
+            if ($top <= 0) {
+                return ['steps' => null, 'final_p' => null];
             }
-            foreach (['up' => $k, 'down' => -$k] as $dir => $s) {
-                if (($dir === 'up' && $k > $upMax) || ($dir === 'down' && $k > $downMax)) {
-                    continue;
+            $hit = null;
+            // For significant baseline, neutrality (equal arm risks) is always non-significant.
+            if ($baseline_sig && $R > 0 && $R2 > 0) {
+                $sgn = ($dir === 'up') ? 1 : -1;
+                if ($arm === 'A') {
+                    $kNeut = $sgn * ((int)round(($c / $R2) * $R) - $a);
+                } else {
+                    $kNeut = $sgn * ((int)round(($a / $R) * $R2) - $c);
                 }
-                // Arm A toggles move a (and the event total); arm B toggles move c only.
-                $x = ($arm === 'A') ? $a + $s : $a;
-                $C = $C0 + $s;
-                $sig = !GlobalFragilityIndex::acceptsMargins($x, $R, $C, $N, $alpha);
-                if ($sig !== $baseline_sig) {
-                    $hit = ['steps' => $k, 'final_p' => GlobalFragilityIndex::fisherPMargins($x, $R, $C, $N)];
-                    return [
-                        'timed_out' => false, 'scanned' => $k,
-                        'up' => ($dir === 'up') ? $hit : $none,
-                        'down' => ($dir === 'down') ? $hit : $none,
-                    ];
+                if ($kNeut >= 1 && $kNeut <= $top && $evalDir($dir, $kNeut)) {
+                    $hit = $kNeut;
                 }
             }
-        }
-        return ['timed_out' => false, 'scanned' => $kMax, 'up' => $none, 'down' => $none];
+
+            $k = 1;
+            $doubledHit = false;
+            while ($k <= $top && ($hit === null || $k < $hit)) {
+                if ($evalDir($dir, $k)) {
+                    $hit = $k;
+                    $doubledHit = true;
+                    break;
+                }
+                $k *= 2;
+            }
+            if ($hit === null && $evalDir($dir, $top)) {
+                $hit = $top;
+            }
+            if ($hit === null) {
+                return ['steps' => null, 'final_p' => null];
+            }
+
+            $lo = $doubledHit ? max(1, intdiv($hit, 2)) : 1;
+            $hi = $hit;
+            while ($lo < $hi) {
+                $mid = intdiv($lo + $hi, 2);
+                if ($evalDir($dir, $mid)) {
+                    $hi = $mid;
+                } else {
+                    $lo = $mid + 1;
+                }
+            }
+            // Check a small window below $lo to guard against discrete non-monotonicity
+            for ($cand = max(1, $lo - 10); $cand < $lo; $cand++) {
+                if ($evalDir($dir, $cand)) {
+                    $lo = $cand;
+                    break;
+                }
+            }
+            $s = ($dir === 'up') ? $lo : -$lo;
+            $x = ($arm === 'A') ? ($a + $s) : $a;
+            $C = $C0 + $s;
+            return [
+                'steps' => $lo,
+                'final_p' => GlobalFragilityIndex::fisherPMargins($x, $R, $C, $N),
+            ];
+        };
+
+        $up = $searchDir('up', $upMax);
+        $down = $searchDir('down', $downMax);
+        return ['timed_out' => false, 'scanned' => 0, 'up' => $up, 'down' => $down];
     }
 
     /**

@@ -96,7 +96,7 @@ include 'includes/header.php';
 <p>The two-sided Fisher's exact test at α = 0.05, applied to the observed table and to every edited table, whatever test the original trial reported.</p>
 
 <h3>How do I calculate the Fragility Distance?</h3>
-<p>The calculator on this site does not yet report FD. The computation method, a directed search certified by enumerating every table within the candidate distance, is specified in the framework documentation, FRAGILITY_METRICS.md, in the open-source Fragility Metrics Toolkit (doi:<a href="https://doi.org/10.5281/zenodo.17254763">10.5281/zenodo.17254763</a>).</p>
+<p>Enter any 2×2 table into the <a href="calculate.php">p–fr–nb calculator on this site</a> to compute FD, FDQ, the mechanism, and a verified witness table directly in your browser. The computation method—continuous-relaxation seeding paired with exact spatial branch-and-bound certification—is also available in the open-source Python Fragility Metrics Toolkit (doi:<a href="https://doi.org/10.5281/zenodo.17254763">10.5281/zenodo.17254763</a>).</p>
 
 <h3>Who developed the Fragility Distance?</h3>
 <p>Thomas F. Heston, MD, of the University of Washington and Washington State University, defined the FD in “From Fragility Index to Fragility Distance in Clinical Trials” (Internet Medical Journal, 2026). The article shows that the published toggle and transfer indexes are constrained upper bounds on a single geometric quantity.</p>
@@ -228,7 +228,7 @@ include 'includes/header.php';
           "name": "How do I calculate the Fragility Distance?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The calculator on this site does not yet report FD. The computation method, a directed search certified by enumerating every table within the candidate distance, is specified in the framework documentation, FRAGILITY_METRICS.md, in the open-source Fragility Metrics Toolkit (doi:10.5281/zenodo.17254763)."
+            "text": "Enter any 2×2 table into the p–fr–nb calculator on this site to compute FD, FDQ, the mechanism, and a verified witness table directly in your browser. The computation method—continuous-relaxation seeding paired with exact spatial branch-and-bound certification—is also available in the open-source Python Fragility Metrics Toolkit (doi:10.5281/zenodo.17254763)."
           }
         },
         {

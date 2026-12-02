@@ -18,7 +18,7 @@ include 'includes/header.php';
     <h2>2×2 Table Calculator</h2>
     <p>Enter your trial data to calculate complete statistical evidence (significance, fragility, and robustness).</p>
 
-    <form method="POST" action="calculate.php">
+    <form id="home-calc-form" method="POST" action="calculate.php">
         <table>
             <thead>
                 <tr>
@@ -41,8 +41,38 @@ include 'includes/header.php';
             </tbody>
         </table>
 
-        <button type="submit" style="margin-top: 1rem;">Calculate p-fr-nb Triplet</button>
+        <button type="submit" id="home-calc-submit" style="margin-top: 1rem;">Calculate p-fr-nb Triplet</button>
     </form>
+    <div id="home-calc-working" role="status" aria-live="polite" style="display:none; align-items:center; gap:10px; margin-top:12px; padding:10px 14px; border-radius:6px; background:#eef6ff; border:1px solid #b6d4fe; color:#084298; font-weight:500;">
+        <span class="home-hourglass" aria-hidden="true" style="display:inline-block; font-size:20px; line-height:1;">&#8987;</span>
+        <span>Calculating exact two-sided Fisher's exact metrics (GFI, FD, and p–fr–nb)&hellip; please wait.</span>
+    </div>
+    <style>
+      @keyframes home-flip {
+        0% { transform: rotate(0deg); }
+        45% { transform: rotate(180deg); }
+        55% { transform: rotate(180deg); }
+        100% { transform: rotate(360deg); }
+      }
+      .home-hourglass { animation: home-flip 1.6s ease-in-out infinite; }
+    </style>
+    <script>
+      (function () {
+        var form = document.getElementById('home-calc-form');
+        var btn = document.getElementById('home-calc-submit');
+        var working = document.getElementById('home-calc-working');
+        if (form) {
+          form.addEventListener('submit', function () {
+            if (working) working.style.display = 'flex';
+            if (btn) { btn.disabled = true; btn.textContent = 'Calculating...'; }
+          });
+        }
+        window.addEventListener('pageshow', function () {
+          if (working) working.style.display = 'none';
+          if (btn) { btn.disabled = false; btn.textContent = 'Calculate p-fr-nb Triplet'; }
+        });
+      })();
+    </script>
 </article>
 
 <article>

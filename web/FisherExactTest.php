@@ -22,12 +22,11 @@ require_once __DIR__ . '/GlobalFragilityIndex.php';
 class FisherExactTest {
 
     /**
-     * Above this N the p-value comes from the large-N engine in
-     * GlobalFragilityIndex.php (SciPy probability-ordering rule, constant
-     * memory). The exact log-factorial table below grows with N and would
-     * exhaust a 128 MB memory limit near N = 5 million.
+     * Above this N the p-value comes from the constant-memory FisherEngine
+     * (SciPy probability-ordering rule). The exact log-factorial loop below is
+     * only used for small tables.
      */
-    const LARGE_N = 100000;
+    const LARGE_N = 2000;
 
     /**
      * Calculate two-sided Fisher's exact test p-value

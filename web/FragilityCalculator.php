@@ -1,14 +1,15 @@
 <?php
 /**
  * FragilityCalculator.php
- * Complete p-fr-nb triplet calculator for 2×2 tables
- * Now includes both FI/MFQ (Walsh-compliant) and GFI/GFQ (gold standard)
- * 
+ * Complete p-fr-nb triplet + Fragility Distance (FD/FDQ) calculator for 2×2 tables.
+ *
  * Combines:
  * - p: Fisher's exact test (significance)
- * - fr: FI/MFQ (Walsh-compliant) + GFI/GFQ (gold standard)
+ * - fr: FI/MFQ (Heston/Walsh-compliant), GFI/GFQ (gold standard), and FD/FDQ (Fragility Distance)
  * - nb: NDI + RQ (robustness/distance from neutrality)
- * 
+ * - Effect size: RD/NNT (Newcombe) + RR (Katz)
+ * - Resampling fragility (separate taxonomy category)
+ *
  * Citation: Heston, T. F. (2025). Fragility Metrics Toolkit [Software].
  * Zenodo. https://doi.org/10.5281/zenodo.17254763
  *
@@ -19,6 +20,7 @@
 require_once 'FisherExactTest.php';
 require_once 'FragilityIndex.php';
 require_once 'GlobalFragilityIndex.php';
+require_once 'FragilityDistance.php';
 require_once 'LinFragilityIndex.php';
 require_once 'RiskQuotient.php';
 require_once 'NeutralityDistanceIndex.php';
@@ -29,125 +31,103 @@ require_once 'ResamplingFragility.php';
 class FragilityCalculator {
 
     /**
-     * Largest total N the web calculator accepts. Above it the page sends
-     * the user to the Python toolkit instead of attempting the computation.
+     * Largest total N the web calculator accepts.
      */
     const MAX_N = 1000000000;
 
     /**
-     * Calculate complete p-fr-nb triplet for 2×2 table
-     * 
-     * @param int $a Arm A events
-     * @param int $b Arm A non-events
-     * @param int $c Arm B events
-     * @param int $d Arm B non-events
+     * Calculate complete p-fr-nb triplet + FD/FDQ for a 2×2 table.
+     *
+     * @param int   $a     Arm A events
+     * @param int   $b     Arm A non-events
+     * @param int   $c     Arm B events
+     * @param int   $d     Arm B non-events
      * @param float $alpha Significance threshold (default 0.05)
      * @return array Complete results
      */
     public static function calculate($a, $b, $c, $d, $alpha = 0.05) {
-        // Validate inputs
         if ($a < 0 || $b < 0 || $c < 0 || $d < 0) {
             throw new InvalidArgumentException("All cells must be non-negative integers");
         }
-        
+
+        $a = (int)$a; $b = (int)$b; $c = (int)$c; $d = (int)$d;
         $N = $a + $b + $c + $d;
-        
+
         if ($N == 0) {
             return [
                 'input' => ['a' => $a, 'b' => $b, 'c' => $c, 'd' => $d, 'N' => 0],
                 'p' => null,
                 'fr' => null,
                 'gfi' => null,
+                'fd' => null,
                 'nb' => null,
                 'interpretation' => null,
                 'note' => 'Empty table'
             ];
         }
-        
-        // Calculate p-value
+
+        // Significance (two-sided Fisher's exact)
         $p = FisherExactTest::calculate($a, $b, $c, $d);
-        
-        // Calculate fragility metrics (Walsh-compliant FI/MFQ)
+
+        // Heston FI / FQ / MFQ
         $fi_result = FragilityIndex::calculate($a, $b, $c, $d, $alpha);
-	// Build post-FI table + post-FI p-value.
-	// Only when FI was actually attained: FragilityIndex returns the exact
-	// post-toggle table then. When FI is not attainable, post_toggle cells are
-	// null and there is no flipping table to show, so post_FI stays null.
-	$postFI = null;
+        $postFI = null;
+        if ($fi_result['FI'] !== null
+            && isset($fi_result['post_toggle']['a'], $fi_result['post_toggle']['b'],
+                     $fi_result['post_toggle']['c'], $fi_result['post_toggle']['d'])) {
+            $postFI = [
+                'a' => (int)$fi_result['post_toggle']['a'],
+                'b' => (int)$fi_result['post_toggle']['b'],
+                'c' => (int)$fi_result['post_toggle']['c'],
+                'd' => (int)$fi_result['post_toggle']['d'],
+            ];
+            $fi_result['post_FI'] = $postFI;
+            $fi_result['post_FI_p'] = round(
+                FisherExactTest::calculate($postFI['a'], $postFI['b'], $postFI['c'], $postFI['d']), 6
+            );
+        }
 
-	if ($fi_result['FI'] !== null
-	    && isset($fi_result['post_toggle']['a'], $fi_result['post_toggle']['b'],
-	             $fi_result['post_toggle']['c'], $fi_result['post_toggle']['d'])) {
-	    $postFI = [
-	        'a' => (int)$fi_result['post_toggle']['a'],
-	        'b' => (int)$fi_result['post_toggle']['b'],
-	        'c' => (int)$fi_result['post_toggle']['c'],
-	        'd' => (int)$fi_result['post_toggle']['d'],
-	    ];
-	}
-
-	if ($postFI !== null) {
-	    $fi_result['post_FI'] = $postFI;
-	    $fi_result['post_FI_p'] = round(
-	        FisherExactTest::calculate($postFI['a'], $postFI['b'], $postFI['c'], $postFI['d']),6);
-	}
-        
-        // Calculate GFI/GFQ (gold standard)
+        // GFI / GFQ (standalone branch-and-bound engine)
         $gfi_result = GlobalFragilityIndex::calculate($a, $b, $c, $d, $alpha);
+        $postGFI = null;
+        if (isset($gfi_result['post_toggle']) && is_array($gfi_result['post_toggle'])
+            && isset($gfi_result['post_toggle']['a'], $gfi_result['post_toggle']['b'],
+                     $gfi_result['post_toggle']['c'], $gfi_result['post_toggle']['d'])) {
+            $postGFI = [
+                'a' => (int)$gfi_result['post_toggle']['a'],
+                'b' => (int)$gfi_result['post_toggle']['b'],
+                'c' => (int)$gfi_result['post_toggle']['c'],
+                'd' => (int)$gfi_result['post_toggle']['d'],
+            ];
+            $gfi_result['post_GFI'] = $postGFI;
+            $gfi_result['post_GFI_p'] = $gfi_result['final_p'];
+        }
 
-	// Build post-GFI table + post-GFI p-value
-	$postGFI = null;
+        // FD / FDQ (standalone branch-and-bound engine, seeded by GFI witness so FD <= 2*GFI)
+        $fd_result = FragilityDistance::calculate($a, $b, $c, $d, $alpha, $postGFI);
 
-	if (isset($gfi_result['post_toggle']) && is_array($gfi_result['post_toggle'])) {
-	    // If GlobalFragilityIndex already returns the post-toggle table, use it
-	    if (isset($gfi_result['post_toggle']['a'], $gfi_result['post_toggle']['b'], $gfi_result['post_toggle']['c'], $gfi_result['post_toggle']['d'])) {
-	        $postGFI = [
-	            'a' => (int)$gfi_result['post_toggle']['a'],
-	            'b' => (int)$gfi_result['post_toggle']['b'],
-	            'c' => (int)$gfi_result['post_toggle']['c'],
-	            'd' => (int)$gfi_result['post_toggle']['d'],
-	        ];
-	    }
-	}
-
-	// Report the p-value that actually crossed alpha in the GFI search
-	// (always two-sided Fisher's exact, same as every other metric here).
-	if ($postGFI !== null) {
-	    $gfi_result['post_GFI'] = $postGFI;
-	    $gfi_result['post_GFI_p'] = $gfi_result['final_p'];
-	}
-
-        // GFI too large to certify within the web time budget: report the
-        // Lin Fragility Index (bidirectional, either or both arms) instead.
-        // GFI <= LinFI <= FI, and LinFI stays cheap where GFI does not.
+        // Only fall back to LinFI if GFI failed to even produce an upper-bound witness
         $lin_result = null;
-        if ($gfi_result['verified'] !== true) {
-            // The post-FI table is a Lin witness (toggles in one arm), so it
-            // seeds the scan: LinFI <= FI even if the scan hits its time limit.
+        if ($gfi_result['verified'] !== true && $gfi_result['GFI'] === null) {
             $lin_result = LinFragilityIndex::calculate($a, $b, $c, $d, $alpha, $postFI);
-            // Every Lin toggle is also a GFI move, so LinFI bounds GFI above.
             if ($lin_result['LinFI'] !== null &&
                 (!isset($gfi_result['upper_bound']) || $lin_result['LinFI'] < $gfi_result['upper_bound'])) {
                 $gfi_result['upper_bound'] = $lin_result['LinFI'];
             }
         }
 
-        
-        // Calculate robustness
+        // Robustness (RQ + NDI)
         $rq_result = RiskQuotient::calculate($a, $b, $c, $d);
         $ndi_result = NeutralityDistanceIndex::calculate($a, $b, $c, $d);
 
-        // Calculate effect size (always 95% CI regardless of fragility alpha):
-        // absolute (risk difference, NNT) and relative (RR)
+        // Effect size (RD/NNT + RR)
         $rr_result = RelativeRisk::calculate($a, $b, $c, $d);
         $rd_result = RiskDifference::calculate($a, $b, $c, $d);
 
-        // Resampling fragility: reported as its own category, outside the
-        // p-fr-nb triplet (model-dependent; see ResamplingFragility.php).
+        // Resampling fragility (outside the p-fr-nb triplet)
         $resampling_result = ResamplingFragility::calculate($a, $b, $c, $d, $alpha);
 
-        // Build result
-        $result = [
+        return [
             'input' => [
                 'a' => $a,
                 'b' => $b,
@@ -157,6 +137,7 @@ class FragilityCalculator {
             ],
             'p' => [
                 'value' => round($p, 6),
+                'raw' => $p,
                 'significant' => ($p < $alpha),
                 'alpha' => $alpha
             ],
@@ -167,8 +148,9 @@ class FragilityCalculator {
                 'arm' => $fi_result['arm'],
                 'direction' => $fi_result['direction'],
                 'post_toggle' => $fi_result['post_toggle'],
-		'post_FI' => $fi_result['post_FI'] ?? null,
-    	        'post_FI_p' => $fi_result['post_FI_p'] ?? null,
+                'post_FI' => $fi_result['post_FI'] ?? null,
+                'post_FI_p' => $fi_result['post_FI_p'] ?? null,
+                'final_p' => $fi_result['final_p'] ?? null,
                 'note' => $fi_result['note'] ?? null
             ],
             'gfi' => [
@@ -182,11 +164,13 @@ class FragilityCalculator {
                 'final_p' => $gfi_result['final_p'] ?? null,
                 'post_toggle' => $gfi_result['post_toggle'],
                 'note' => $gfi_result['note'],
-		'post_GFI' => $gfi_result['post_GFI'] ?? null,
-		'post_GFI_p' => $gfi_result['post_GFI_p'] ?? null,
+                'post_GFI' => $gfi_result['post_GFI'] ?? null,
+                'post_GFI_p' => $gfi_result['post_GFI_p'] ?? null,
                 'lower_bound' => $gfi_result['lower_bound'] ?? null,
-                'upper_bound' => $gfi_result['upper_bound'] ?? null
+                'upper_bound' => $gfi_result['upper_bound'] ?? null,
+                'elapsed_s' => $gfi_result['elapsed_s'] ?? null,
             ],
+            'fd' => $fd_result,
             'lin' => $lin_result,
             'nb' => [
                 'NDI' => $ndi_result['NDI'],
@@ -204,9 +188,6 @@ class FragilityCalculator {
             ],
             'resampling' => $resampling_result
         ];
-        
-        return $result;
     }
-    
 }
 ?>
