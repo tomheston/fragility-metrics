@@ -111,7 +111,8 @@ include 'includes/header.php';
           "description": "The Heston Fragility Index divided by the size of the arm actually modified. Alternative fragility quotient for two-arm binary trials when comparability with the Walsh FI count is needed; allocation-fair and label-resistant. Large sample size alone does not call for MFQ, because the GFI remains computable at large N.",
           "inDefinedTermSet": {
             "@id": "https://fragilitymetrics.org/statistical-fragility.php#terms"
-          }
+          },
+          "citation": { "@id": "https://doi.org/10.1371/journal.pone.0338876" }
         },
         {
           "@type": "DefinedTerm",
@@ -305,6 +306,29 @@ include 'includes/header.php';
         "propertyID": "DOI",
         "value": "10.5281/zenodo.17254763"
       }
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://doi.org/10.1371/journal.pone.0338876",
+      "name": "Arm-specific versus total-sample fragility quotients in large vessel vasculitis trials",
+      "url": "https://doi.org/10.1371/journal.pone.0338876",
+      "datePublished": "2026-12-03",
+      "isPartOf": {
+        "@type": "PublicationIssue",
+        "issueNumber": "12",
+        "isPartOf": {
+          "@type": "PublicationVolume",
+          "volumeNumber": "21",
+          "isPartOf": { "@type": "Periodical", "name": "PLoS One" }
+        }
+      },
+      "identifier": { "@type": "PropertyValue", "propertyID": "DOI", "value": "10.1371/journal.pone.0338876" },
+      "author": [
+        { "@type": "Person", "name": "Justin J. Gillette" },
+        { "@type": "Person", "name": "Michelle Lu" },
+        { "@type": "Person", "name": "Daniel Y. Tsybulnik" },
+        { "@type": "Person", "@id": "https://orcid.org/0000-0002-5655-2512", "name": "Thomas F. Heston" }
+      ]
     }
   ]
 }

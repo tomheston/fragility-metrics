@@ -163,7 +163,8 @@ include 'includes/header.php';
           "termCode": "MFQ",
           "name": "Modified-arm Fragility Quotient (MFQ)",
           "description": "The Heston Fragility Index divided by the size of the arm actually modified. Alternative fragility quotient for two-arm binary trials when comparability with the Walsh FI count is needed; allocation-fair and label-resistant. Large sample size alone does not call for MFQ, because the GFI remains computable at large N.",
-          "inDefinedTermSet": { "@id": "https://fragilitymetrics.org/documentation.php#terms" }
+          "inDefinedTermSet": { "@id": "https://fragilitymetrics.org/documentation.php#terms" },
+          "citation": { "@id": "https://doi.org/10.1371/journal.pone.0338876" }
         },
         {
           "@type": "DefinedTerm",
@@ -199,6 +200,29 @@ include 'includes/header.php';
           "description": "NNR = 1/RF: the number of identical repeat trials expected to produce one reversal of the significance classification. The replication analog of the number needed to treat; claim-symmetric and outside the operational p–fr–nb triplet. A probability-based replication number, not a count of edited outcomes.",
           "inDefinedTermSet": { "@id": "https://fragilitymetrics.org/documentation.php#terms" }
         }
+      ]
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://doi.org/10.1371/journal.pone.0338876",
+      "name": "Arm-specific versus total-sample fragility quotients in large vessel vasculitis trials",
+      "url": "https://doi.org/10.1371/journal.pone.0338876",
+      "datePublished": "2026-12-03",
+      "isPartOf": {
+        "@type": "PublicationIssue",
+        "issueNumber": "12",
+        "isPartOf": {
+          "@type": "PublicationVolume",
+          "volumeNumber": "21",
+          "isPartOf": { "@type": "Periodical", "name": "PLoS One" }
+        }
+      },
+      "identifier": { "@type": "PropertyValue", "propertyID": "DOI", "value": "10.1371/journal.pone.0338876" },
+      "author": [
+        { "@type": "Person", "name": "Justin J. Gillette" },
+        { "@type": "Person", "name": "Michelle Lu" },
+        { "@type": "Person", "name": "Daniel Y. Tsybulnik" },
+        { "@type": "Person", "@id": "https://orcid.org/0000-0002-5655-2512", "name": "Thomas F. Heston" }
       ]
     }
   ]
