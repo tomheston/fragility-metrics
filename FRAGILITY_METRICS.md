@@ -1,10 +1,10 @@
-# FRAGILITY METRICS v15.0.0
+# FRAGILITY METRICS v15.0.1
 ## The Fragility-Robustness Framework: Unified Metrics for Statistical Evidence Quality Across Discrete and Continuous Outcome Types
 **Thomas F. Heston**
 *Department of Family Medicine, University of Washington, Seattle, WA, USA*
 *Department of Medical Education and Clinical Sciences, Washington State University, Spokane, WA, USA*
 **ORCID:** [0000-0002-5655-2512](https://orcid.org/0000-0002-5655-2512)
-**Version:** 15.0.0
+**Version:** 15.0.1
 
 **Date:** December 6, 2026
 ---
@@ -117,7 +117,7 @@ Native fragility quotients (MFQ, GFQ, CFQ, SFQ, ZFQ, OFQ, ANOVA-FQ, PFI, DFQ, BF
 
 #### Taxonomy of Statistical Fragility
 
-**Statistical fragility** describes the stability of the significance classification. The taxonomy identifies which component of a study is allowed to vary while that classification is assessed. It first separates **analysis fragility** from **data fragility**. Data fragility then divides into **resampling fragility**, **perturbation fragility**, and **scaling fragility**. These are four forms of statistical fragility, not four interchangeable estimates of one quantity.
+**Statistical fragility** describes the stability of the significance classification. Formally, a binary significance decision $C = I(T(D) < \alpha)$ depends on the analytical rule $(T, \alpha)$ and the observed dataset $D$, which for a 2×2 table comprises the realized sample, the observed cell proportions, and the scalar sample size $N$. Varying one input while holding the others fixed yields a four-part operational partition: **analysis fragility** varies $(T, \alpha)$ with $D$ fixed, whereas **data fragility** holds $(T, \alpha)$ fixed and divides into **resampling fragility** (varying the sampled patients at fixed $N$), **perturbation fragility** (altering observed cell proportions via targeted count edits), and **scaling fragility** (holding all observed proportions strictly constant while scaling $N \to kN$). Although fragility distance (`FD`) changes $N$ by one patient per edit, every `FD` edit alters the observed proportions (angular movement in table space), whereas scaling fragility (`SFM`) preserves all proportions exactly and changes only total sample size (radial movement). These are four distinct forms of statistical fragility, not four interchangeable estimates of one quantity.
 
 ![Statistical fragility divides into analysis fragility and data fragility. Data fragility divides into resampling, perturbation, and scaling fragility.](taxonomy.png)
 
@@ -1251,6 +1251,11 @@ Source of the level-of-decision requirement for a MID: a change negligible for a
 Defines the Walsh FI and the canonical toggle rule on which MFQ is based.  
 
 ### Changelog
+
+**Version 15.0.1** (December 6, 2026)
+
+- **Added formal decision-rule basis to the Part I Taxonomy of Statistical Fragility**: expressed the binary significance decision as $C = I(T(D) < \alpha)$ and partitioned the four fragility forms by which input varies — analytical rule $(T, \alpha)$ for analysis fragility, and realized sample (resampling), observed cell proportions (perturbation), or scalar sample size $N \to kN$ at fixed proportions (scaling) for data fragility.
+- **Explicitly stated the geometric boundary between `FD` and `SFM`**: every `FD` unit edit changes observed cell proportions (angular movement in table space) even though $N$ changes by 1, whereas `SFM` holds all observed proportions strictly invariant (radial movement). Synced `FRAGILITY_GLOSSARY.md` to v15.0.1. No metric formula, pairing, band cutoff, or computed value changed.
 
 **Version 15.0.0** (December 6, 2026)
 
