@@ -3146,5 +3146,12 @@ def main():
                       certify=certify, verbose=args.verbose, tsv=args.tsv)
 
 
+#if __name__ == "__main__":
+#    main()
+
 if __name__ == "__main__":
-    main()
+    while True:
+        main()
+        sys.argv = sys.argv[:1]
+        if input("\nRun again? [y/N]: ").strip().lower() != "y":
+            break

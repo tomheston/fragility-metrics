@@ -1,16 +1,16 @@
-# FRAGILITY METRICS v14.10.0
+# FRAGILITY METRICS v15.0.0
 ## The Fragility-Robustness Framework: Unified Metrics for Statistical Evidence Quality Across Discrete and Continuous Outcome Types
 **Thomas F. Heston**
 *Department of Family Medicine, University of Washington, Seattle, WA, USA*
 *Department of Medical Education and Clinical Sciences, Washington State University, Spokane, WA, USA*
 **ORCID:** [0000-0002-5655-2512](https://orcid.org/0000-0002-5655-2512)
-**Version:** 14.10.0
+**Version:** 15.0.0
 
-**Date:** November 19, 2026
+**Date:** December 6, 2026
 ---
 ## Abstract
 A p-value of 0.049 and a p-value of 0.0001 are both reported as 'statistically significant'—but they represent vastly different levels of evidence quality. The p–fr–nb framework fixes this. Instead of reporting p-values alone ("partial evidence"), we propose complete statistical evidence, defined as the triplet p–fr–nb: the p-value (significance), a native fragility quotient fr (classification stability), and a neutrality-boundary robustness metric nb (distance from therapeutic neutrality).
-**Fragility (fr)** is first quantified by native fragility quotients that measure the proportion of relevant data (or SE-scale shift) required to flip significance classification within a given design, with primary metrics GFQ (gold standard for 2×2, r×c, and multinomial tables), DFQ (diagnostic benchmarks), BFQ (single-arm benchmarks), CFQ (continuous outcomes via Welch t-geometry), PFI (fixed-margin designs), ANOVA-FQ (multi-group continuous outcomes), ZFQ (the Fisher-z Fragility Quotient; correlations), OFQ (ordinal outcomes via Wilcoxon-Mann-Whitney z-statistic), SFQ (survival outcomes via Cox regression z-statistic), and WFQ (the Wald Fragility Quotient; fallback for any effect estimate reported with a Wald z-statistic or 95% CI when no design-native metric applies). fr is the native fragility quotient for the design at hand (GFQ, CFQ, …), computed directly from the observed data; high fr indicates a stable classification, low fr indicates fragility. Native quotients are not numerically comparable across designs; a cross-design percentile scale is a deferred extension (see Part I).
+**Fragility (fr)** is first quantified by native fragility quotients that measure the proportion of relevant data (or SE-scale shift) required to flip significance classification within a given design, with primary metrics GFQ (gold standard for 2×2, r×c, and multinomial tables), DFQ (diagnostic benchmarks), BFQ (single-arm benchmarks), CFQ (continuous outcomes via Welch t-geometry), PFI (independent-sample 2×2 fixed-margin path), ANOVA-FQ (multi-group continuous outcomes), ZFQ (the Fisher-z Fragility Quotient; correlations), OFQ (ordinal outcomes via Wilcoxon-Mann-Whitney z-statistic), SFQ (survival outcomes via Cox regression z-statistic), and WFQ (the Wald Fragility Quotient; fallback for any effect estimate reported with a Wald z-statistic or 95% CI when no design-native metric applies). fr is the native fragility quotient for the design at hand (GFQ, CFQ, …), computed directly from the observed data; high fr indicates a stable classification, low fr indicates fragility. Native quotients are not numerically comparable across designs; a cross-design percentile scale is a deferred extension (see Part I).
 **Robustness (nb)** quantifies geometric distance from therapeutic neutrality via the Neutrality Boundary Framework (NBF), with primary metrics RQ (independent-sample binary/multinomial), MHQ (matched-pair/fixed-margin designs), DNB (diagnostic odds ratio), Proportion-NBF (single-arm benchmarks and agreement vs chance), MeCI (continuous means), DTI (correlation), ANOVAη² (multi-group), ORQ (ordinal outcomes), and SRQ (survival outcomes).
 All metrics use only observed counts or published summary statistics; no raw data, simulation, reconstruction, or covariate models permitted. Fragility always measures classification stability (high fr is desirable when the p-value supports the claim). Robustness interpretation is claim-dependent: high nb supports "effect exists" claims, undermines "no effect" claims.
 This document finalizes the integration of continuous-outcome measures (CFQ, MeCI, ANOVA-FQ, ZFQ), single-arm benchmark measures (BFQ + Proportion-NBF), and the unified fr/nb notation, providing a complete evidence-quality system applicable to nearly every standard study design with minimal assumptions. We define "complete statistical evidence" as the p–fr–nb triplet: p for significance, fr for fragility, and nb for robustness, replacing partial evidence based only on statistical significance or nonsignificance.
@@ -43,7 +43,7 @@ Modern evidence assessment rests on three complementary statistical dimensions p
 Only when **all three dimensions align strongly** (low p + high fr + high nb) do we have truly compelling, replication-ready evidence that an intervention works.
 ### Definitions
 **Probability (p-value)**: the p-value quantifies the compatibility of the observed data with the null hypothesis (no effect). Lower p-values indicate stronger evidence against the null hypothesis. Conventional threshold: p < 0.05 for "statistically significant."
-**Fragility (fr)**: the fragility summary statistic, fr, measures the stability of the significance classification. **A high fr indicates stability**, i.e., it takes a significant shift in outcomes to flip significance. **A low fr indicates fragility**, i.e., it takes only a slight change in outcomes to flip significance. Fragility quantifies the minimal perturbation to the data required to reverse the p-value decision. fr ∈ [0,1] is the native fragility quotient for the design (e.g., GFQ, CFQ), computed directly from the observed data. fr is a **perturbation-fragility** metric. Part I places it within the broader taxonomy of analysis fragility and data fragility, with resampling, perturbation, and scaling as the three data-fragility forms.
+**Fragility (fr)**: the fragility summary statistic, fr, measures the stability of the significance classification. **A high fr indicates stability**, i.e., it takes a significant shift in outcomes to flip significance. **A low fr indicates fragility**, i.e., it takes only a slight change in outcomes to flip significance. Fragility quantifies the minimal perturbation to the data or test statistic required to reverse the p-value decision. fr ∈ [0,1] is the native fragility quotient for the design (e.g., GFQ, CFQ), computed directly from the observed data. Operational fr metrics fall into two explicit tiers (v15.0.0): **geometric perturbation quotients** (GFQ, DFQ, BFQ, PFI, FDQ), which read count/table structure and carry information beyond p, and **test-statistic boundary-distance quotients** (CFQ, ANOVA-FQ, ZFQ, OFQ, SFQ, WFQ), which re-express the reported test statistic on a bounded SE-distance scale when patient-level count perturbation is unavailable (adding decision-boundary resolution rather than information beyond the reported test statistic). Part I places fr within the broader taxonomy of analysis fragility and data fragility, with resampling, perturbation, and scaling as the three data-fragility forms.
 **Robustness (nb)**: The robustness summary statistic, nb, measures how far the observed result sits from therapeutic neutrality (no effect), expressed as a bounded, sign-agnostic **standardized effect magnitude** on a 0–1 scale. nb ∈ [0,1] where high nb = far from neutrality and low nb = near neutrality. nb is a property of the point estimate: it is computed from the observed effect magnitude, **not** from its precision — sampling uncertainty is carried by p and by fragility, not by nb. This separation is deliberate: it is what lets the triplet distinguish a large-but-imprecise effect (high nb, unstable) from a genuinely null one (low nb), and it is what the founding metric RQ already does (RQ is scale-invariant — multiplying every cell of a 2×2 by a constant leaves it unchanged). Here "robustness" denotes distance from therapeutic neutrality — a standardized effect magnitude — and **not** the classical statistical sense of insensitivity to modeling assumptions or outliers. **A high nb** indicates the result is far from neutrality; **a low nb** indicates it is statistically close to neutrality (which is not, by itself, affirmative evidence that no effect exists). nb is comparable across trials **within a design**; native nb values are **not** equivalent across designs (empirically they diverge), so cross-design nb supports a common interpretive language (near/intermediate/far), not numerical equivalence.
 **Effect size**: the magnitude of the observed effect. The framework reports both a standardized distance from neutrality and an absolute magnitude in clinical units. The standardized distance — how far the effect sits from no effect on a bounded 0–1 scale — is captured by nb itself: SRQ reparametrizes ln(HR), DTI reparametrizes atanh(r), and the rest of the transform family behaves the same way. The absolute magnitude — mean difference in native units, absolute risk reduction, number needed to treat, months of survival gained — is not generally recoverable from nb alone. For a single independent-sample 2×2 table with both arms nonempty, however, §4.1 gives ARR = RQ / [4f(1 − f)] once the allocation fraction f is known; at 1:1 allocation RQ = ARR exactly. Here ARR denotes the magnitude of the absolute risk difference. Unsigned RQ does not recover effect direction; direction requires sRQ with a declared table orientation or the arm-specific event proportions. Like nb, the absolute effect size is a property of the point estimate, independent of statistical significance and sampling uncertainty. Complete evidence reports that magnitude directly in clinical units, even when it is algebraically recoverable from nb and the required design information, and attaches a declared judgment of its clinical significance (see Complete Evidence). Thus nb is not uniformly a relative-effect measure: RQ is an allocation-scaled absolute risk difference for a 2×2 table. A large relative effect can still be a small absolute one: halving risk from 2% to 1% gives ARR = 0.01 and a number needed to treat of 100; RQ = 0.01 at 1:1 allocation and is smaller under unequal allocation, placing it near neutrality under the RQ bands. **Complete evidence therefore pairs the triplet with a declared judgment of the clinical significance of the absolute effect size; clinical decisions require both.**
 **Partial Evidence**: reporting of p-values alone or p-values with 95% CIs only constitutes "partial evidence."
@@ -67,7 +67,7 @@ The absolute effect size belongs to the clinical layer, not to the statistical o
 
 **Native fragility quotients (fr ∈ [0,1])**
 - **Question**: What proportion of the data (or of an SE-scale shift) must change to flip the significance classification?
-- **Native metrics**: FQ, MFQ, GFQ, CFQ, SFQ, ZFQ, OFQ, ANOVA-FQ, PFI, DFQ, BFQ
+- **Native metrics**: GFQ, DFQ, BFQ, PFI, CFQ, ANOVA-FQ, ZFQ, OFQ, SFQ, WFQ (generic Wald fallback)
 - **Interpretation**: Lower fr = less stable; higher fr = more stable. fr is the native quotient for the design at hand, computed directly from the observed data; the p–fr–nb triplet uses this native quotient as its fragility coordinate.
 
 *Cross-design normalization (deferred).* Native quotients are not numerically comparable across designs (binary medians run lower than continuous). A percentile-normalized universal scale is a planned extension pending published reference distributions; until then, fr is interpreted within its design family.
@@ -97,7 +97,7 @@ In most common trial designs, the framework provides **paired metrics** (both fr
 
 #### 1. Probability (p-value)
 
-* Concept: provides the probability of the result given the null hypothesis being true
+* Concept: quantifies the compatibility of the observed data with the null hypothesis — the probability of observing a test statistic as extreme as, or more extreme than, the observed result if the null hypothesis were true
 * Scale: 0 to 1
 * Metric: p-value as determined by any number of statistical techniques
 * Typical Interpretation: p < 0.05 = findings are significant. p ≥ 0.05 = findings are not significant.
@@ -138,7 +138,13 @@ Native fragility quotients (MFQ, GFQ, CFQ, SFQ, ZFQ, OFQ, ANOVA-FQ, PFI, DFQ, BF
 
 **Perturbation fragility.** This measures the minimum change to the recorded data required to reverse significance under a fixed analytical rule and a declared move set. For binary tables, FI toggles outcomes within the specified arm; GFI transfers patients between any cells while holding N fixed; FD adds or removes one patient from one cell at a time, with N and margins free. A toggle or transfer changes two cells and costs two L1 units; one FD edit changes one cell and costs one L1 unit. Thus FD ≤ 2·GFI under the same test, not necessarily FD ≤ GFI. Particular patient removals, including loss-to-follow-up scenarios, belong here even though N changes: they do not preserve the observed proportions as scaling does.
 
-The matching quotients retain their existing definitions: MFQ = FI / n_mod; GFQ = GFI / N; FDQ = min(1, FD / m), where m is the smallest margin of the observed table. These denominators answer different questions and do not make the quotients numerically interchangeable. Continuous measures such as CFQ express perturbation as distance in the specified test-statistic geometry rather than an integer count of patients. **The fr coordinate of the p–fr–nb triplet remains a native perturbation-fragility quotient.**
+The matching quotients retain their existing definitions: MFQ = FI / n_mod; GFQ = GFI / N; FDQ = min(1, FD / m), where m is the smallest margin of the observed table. These denominators answer different questions and do not make the quotients numerically interchangeable.
+
+**Two operational tiers of fr (v15.0.0).** Within the p–fr–nb triplet, operational fr metrics divide into two distinct tiers that must not be conflated:
+- **Geometric perturbation quotients** (GFQ, DFQ, BFQ, PFI, and secondary MFQ/FDQ): computed directly from contingency-table or binomial counts. These read table geometry and margins independently of p — two trials matched on p-value can differ many-fold in GFQ — so the "not a p-value in disguise" empirical defense applies strictly to this tier.
+- **Test-statistic boundary-distance quotients** (CFQ, ANOVA-FQ, ZFQ, OFQ, SFQ, WFQ — the distance-to-critical-value family, §3.7–3.12): computed from published continuous or regression summary statistics when count-level patient perturbation is unavailable without reconstructing raw data (which would violate the model-free principle). For z-based metrics (ZFQ, OFQ, SFQ, WFQ), fr is a deterministic monotone function of |z| and hence of two-sided p alone (and for CFQ and ANOVA-FQ, a deterministic function of the test statistic given df). Like NNT for ARR (Part IV) and NNR for RF, their contribution is decision-boundary resolution on a bounded SE scale rather than information beyond the reported test statistic.
+
+**The fr coordinate of the p–fr–nb triplet is a geometric perturbation quotient whenever counts are available, and a test-statistic boundary-distance quotient when only summary statistics are reported.**
 
 **Scaling fragility.** This measures the effect of changing sample size while holding the observed proportions constant. SFM gives the factor by which the table must grow or shrink to reverse classification. For proportional scaling of a contingency table, use Pearson chi-square without continuity correction because the scaled cells can be fractional; use that same test for the baseline and the scaled tables. A Fisher-based baseline must not be combined with a Pearson-based scaling result without reporting that change of analysis separately. SFM is a scaling-fragility measure, not a perturbation quotient or a neutrality-boundary robustness metric (see Part VII).
 
@@ -153,7 +159,7 @@ The matching quotients retain their existing definitions: MFQ = FI / n_mod; GFQ 
 * **Unified notation**: **nb ∈ [0,1]**
 * **Measures**: Geometric distance from the neutrality boundary (no effect).
 * **Scale**: 0 to 1 (NBF normalized)
-* **Primary metrics**: RQ (independent-sample binary/multinomial), MHQ (matched-pair/fixed-margin designs), DNB, Proportion-NBF, MeCI, DTI, ANOVAη² → all compute **nb**
+* **Primary metrics**: RQ (independent-sample binary/multinomial), MHQ (matched-pair/fixed-margin designs), DNB, Proportion-NBF, MeCI, DTI, ANOVAη², ORQ, SRQ → all compute **nb**
 * **Interpretation**: Lower nb = near neutrality; higher nb = far from neutrality.
 ---
 ### The Interpretation Layer
@@ -174,16 +180,16 @@ Near, intermediate, and far describe geometry. Readers also need a verdict word.
 
 **Concordance (p–nb relation).** A result is **concordant** when the nb band agrees with the significance classification: significant with far nb, or nonsignificant with near nb. It is **discordant** when they cross. The two discordant patterns are distinct diagnoses and are always named separately:
 
-* Significant with near nb — significance without separation from neutrality (typically overpowered detection of a negligible effect).
+* Significant with near nb — significance with small absolute separation from neutrality (may reflect an overpowered detection of a minor effect, or a clinically meaningful effect in a low-baseline-risk population; clinical importance is judged against the declared MID in the clinical layer, never from the nb band alone).
 * Nonsignificant with far nb — separation without significance (typically an underpowered study that may have missed a real effect).
 
 Intermediate nb is **indeterminate**: neither concordant nor discordant.
 
-**Claim verdict (full triplet).** The claim consistent with the significance classification is **supported** when the result is concordant and the classification is stable; otherwise the verdict is **inconclusive**, with the reason named (unstable classification, discordance, or indeterminate nb). At very large N the fragility band is read per Part VIII, and the verdict follows that reading.
+**Claim verdict (full triplet).** The statistical claim consistent with the significance classification is **supported** when the result is concordant and the classification is stable; otherwise the statistical verdict is **inconclusive**, with the reason named (unstable classification, discordance, or indeterminate nb). At very large N the fragility band is read per Part VIII, and the verdict follows that reading. **Boundary with the Clinical Layer (v15.0.0):** Concordance and the `near / intermediate / far` bands are strictly geometric properties of the statistical layer, not judgments of clinical triviality. For independent-sample 2×2 tables, RQ = 4f(1 − f)·ARR, so `near` (RQ < 0.075) includes balanced trials with ARR < 7.5% (NNT > 13.3); in low-baseline-risk outcomes (e.g., all-cause mortality or cardiovascular events), a statistically stable significant result with near RQ can still exceed the declared MID and represent important clinical evidence. Statistical discordance on `p-sig + near nb` therefore flags small absolute separation on the unweighted table scale and routes the judgment of clinical importance to the declared MID in the clinical layer rather than dismissing the effect as trivial.
 
 **Durable evidence.** Evidence is **durable** when the significance classification is stable and concordant: the plain-language name for a supported claim verdict. It applies to either claim (effect exists or no effect). Durable describes the evidence, not the persistence of a treatment effect over time.
 
-Example reads: "p = 0.003, fr stable, nb far — concordant; effect-exists claim supported." "p = 0.03, fr stable, nb near — discordant (significance without separation from neutrality); inconclusive."
+Example reads: "p = 0.003, fr stable, nb far — concordant; effect-exists claim supported." "p = 0.03, fr stable, nb near — geometrically discordant (significance with small absolute separation from neutrality); statistical verdict inconclusive — evaluate absolute effect size against the declared MID in the clinical layer."
 
 Verdict-layer words never replace band labels: the nb bands remain near/intermediate/far, and "robust"/"not robust" are never used as concordance verdicts — robustness remains the name of the nb dimension.
 
@@ -202,16 +208,16 @@ Verdict-layer words never replace band labels: the nb bands remain near/intermed
 | **RQ** | Robustness | 0–1 | PRIMARY | Σ\|O − E\| / [2N(m − 1)/m], m = min(r, c); for any 2×2 this equals Σ\|O − E\| / N = \|ad − bc\| / (N²/4) | Distance from independence |
 | **sRQ** | Robustness | −1–+1 | PRIMARY | 4(ad − bc) / N² (signed RQ; \|sRQ\| = RQ) | Signed distance from independence |
 | **wsRQ** | Robustness | −1–+1 | PRIMARY (meta) | Σ(sRQ_i · w_i), w_i = N_i/ΣN | Pooled signed meta-analytic robustness |
-| **wGFQ** | Fragility | 0–1 | PRIMARY (meta) | Σ(GFQ_i · w_i), w_i = N_i/ΣN | Pooled meta-analytic fragility |
+| **wGFQ** | Fragility | 0–1 | PRIMARY (meta) | Σ(GFQ_i · w_i) = ΣGFI_i / ΣN_j, w_i = N_i/ΣN | N-weighted average component-trial fragility |
 | **MHQ**           | Robustness | 0–1   | PRIMARY (matched)     | \|b − c\| / (b + c) or 0 if b + c = 0                           | Distance from marginal homogeneity                |
 | **DNB**           | Robustness | 0–1   | PRIMARY               | \|ln(DOR)\| / (1+\|ln(DOR)\|)                              | Diagnostic distance from neutrality               |
-| **Proportion-NBF**| Robustness | 0–1   | PRIMARY               | \|p̂ − p₀\| / (\|p̂ − p₀\| + √[p₀(1 − p₀)/n_relevant])          | Single-arm distance from benchmark / chance agreement |
-| **MeCI**          | Robustness | 0–1   | PRIMARY               | d / (1 + d) where d = min(\|μ₁−c\|, \|μ₂−c\|) / √(s₁²+s₂²), c = (s₁μ₂+s₂μ₁)/(s₁+s₂)                 | Continuous distance from neutrality               |
+| **Proportion-NBF**| Robustness | 0–1   | PRIMARY               | \|p̂ − p₀\| / (\|p̂ − p₀\| + √[p₀(1 − p₀)])                    | Single-arm distance from benchmark / chance agreement |
+| **MeCI**          | Robustness | 0–1   | PRIMARY               | d / (1 + d) = \|μ₁ − μ₂\| / (\|μ₁ − μ₂\| + s₁ + s₂), where d = \|μ₁ − μ₂\| / (s₁ + s₂) | Continuous distance from neutrality               |
 | **DTI**           | Robustness | 0–1   | PRIMARY               | \|atanh(r)\| / (1 + \|atanh(r)\|)                               | Correlation distance from independence            |
 | **ZFQ**           | Fragility  | 0–1   | PRIMARY               | \|Z − 1.96\| / (1 + \|Z − 1.96\|) where Z = \|atanh(r)\|√(n−3), n > 3 | Correlation classification stability (Fisher-z)   |
 | **OFQ**           | Fragility  | 0–1   | PRIMARY               | \|\|z_WMW\| − 1.96\| / (1 + \|\|z_WMW\| − 1.96\|)               | SE-scaled distance to p = 0.05 (ordinal)          |
 | **ORQ**           | Robustness | 0–1   | PRIMARY               | \|ln(gOR)\| / (1 + \|ln(gOR)\|)                  | Distance from neutrality (ordinal)            |
-| **ANOVA-FQ**       | Fragility  | 0–1   | PRIMARY (k≥2)         | \|√F − √F*\| / (1 + \|√F − √F*\|)             | Stability of F-classification                |
+| **ANOVA-FQ**       | Fragility  | 0–1   | PRIMARY (k≥2)         | \|√(df_b·F) − √(df_b·F*)\| / (1 + \|√(df_b·F) − √(df_b·F*)\|) | Stability of F-classification (χ-scale)       |
 | **ANOVAη²**        | Robustness | 0–1   | PRIMARY               | df_b·F / (df_b·F + df_w)                      | Distance from equality of means              |
 | **FI**            | Count      | 0–N   | Secondary             | Toggle count (single-arm)                                       | Raw fragility count (binary)                      |
 | **SFI**           | Count      | 0–N   | Secondary             | Toggle count (standardized)                                     | Label-invariant count                             |
@@ -238,7 +244,7 @@ Verdict-layer words never replace band labels: the nb bands remain near/intermed
 ### Core Concept
 **Naming rule (Walsh FI).** The 2014 single-arm toggle index is referred to as the Walsh FI (or, for the bidirectional minimum, the Heston FI). The adjective "classic" is banned as a name for it throughout canon, manuscripts, and code comments: it asserts stature, not definition. Refer to metrics by originator or by mechanism (single-arm toggle, transfer, edit).
 
-Fragility quotients measure the proportion of the sample (binary/diagnostic) or the proportion of SE-scale movement (continuous) required to flip statistical significance. All primary native fragility quotients range 0–1 (GFQ, CFQ, SFQ, etc.). fr is the native fragility quotient for the design at hand, computed directly from the observed data. Cross-design percentile normalization is a deferred extension (see Part I), not part of the operational framework.
+Fragility quotients measure classification stability on a bounded 0–1 scale through two operational tiers (Part I, v15.0.0): **geometric perturbation quotients** (§3.1–3.6: GFQ, DFQ, BFQ, PFI, plus secondary MFQ and legacy FQ), which measure the proportion of counts or fixed-margin mass that must change to flip significance and carry information beyond p; and **test-statistic boundary-distance quotients** (§3.7–3.12: CFQ, ANOVA-FQ, ZFQ, OFQ, SFQ, WFQ), which re-express distance from the α = 0.05 critical value on a bounded SE scale when patient-level perturbation is unavailable without raw data. fr is the native fragility quotient for the design at hand, computed directly from the observed data. Cross-design percentile normalization is a deferred extension (see Part I), not part of the operational framework.
 
 ### 3.1 FQ — Fragility Quotient
 **Application**: Legacy metric for any binary outcome 2×2 table (independent samples) using total N denominator.
@@ -271,7 +277,7 @@ Fragility quotients measure the proportion of the sample (binary/diagnostic) or 
 **Advantages**: Path-independent, applies to any r×c table
 **Base metric**: GFI (global fragility index)
 **NBF pair**: RQ
-**Note**: Considered the gold standard for binary and multinomial fragility assessment because of its path-independence and label-invariance, and it is the recommended default for 2×2 binary outcome tables. GFI remains computable at large sample sizes: the certified computation in Part VIII (N = 28,699,989) returned GFI = 5,302, so MFQ is not required as a large-N fallback (§3.2). The GFQ complements RQ, which measures robustness (distance from independence). Both should be reported together — GFQ + RQ is the standard pair for binary and multinomial outcomes. Both the GFI and the GFQ show label-invariance.
+**Note**: Considered the gold standard for binary and multinomial fragility assessment because of its path-independence and label-invariance, and it is the recommended operational default for 2×2 binary outcome tables. GFI remains computable at large sample sizes: the certified computation in Part VIII (N = 28,699,989) returned GFI = 5,302, so MFQ is not required as a large-N fallback (§3.2). **Operational hierarchy with FD/FDQ (v15.0.0):** GFQ is the operational primary fr coordinate of the p–fr–nb triplet for 2×2 tables (carrying the declared fragility band and fixed-N comparability with legacy indices), whereas FD/FDQ (Part V) supplies the unconstrained free-N edit-distance envelope and scarce-margin quotient as a secondary companion pending empirical band validation. The GFQ complements RQ, which measures robustness (distance from independence). Both should be reported together — GFQ + RQ is the standard pair for binary and multinomial outcomes. Both the GFI and the GFQ show label-invariance.
 
 ### 3.4 DFQ — Diagnostic Fragility Quotient ⭐
 **Application**: Diagnostic metrics from full 2×2 table (TP, FN, FP, TN) with ground truth.
@@ -343,10 +349,14 @@ b) Single-rater agreement vs chance (p₀ = 0.5) or another target benchmark whe
 - Sub-integer realizability (Type C, 2026-07-11): the perturbed intermediate table (a+x, b−x, c−x, d+x) with non-integer x is **not** itself a realizable contingency table, and PFI does not claim it is. Here x is a *distance to the significance boundary* measured in proportional-reallocation units, not a count of changed patients — in the same sense that a p-value is a continuous functional of a discrete table with no single realizable table sitting exactly 'at' p = 0.0493. The concrete gain over the integer fragility index is resolution within ties: many trials share FI = 1 or FI = 2 yet differ in how close they truly sit to α = 0.05, and PFI orders them. This is precisely why PFI is reported as a descriptive evidence-quality metric rather than an inferential test — it quantifies boundary proximity on a continuous scale, and its usefulness does not depend on the intermediate table being realizable.
 - PFI-M = McNemar-path fragility = the McNemar-test variant of PFI for matched-pair designs; identical path construction, McNemar χ² in place of Pearson χ². Note that along this path b and c change by the same amount, so the McNemar numerator (b − c)² is invariant; significance flips only through the change in the discordant-pair total (b + c − 2x). PFI-M therefore probes a narrower perturbation space than PFI.
 
-### Distance-to-Critical-Value Family (§3.7–3.12)
+### Distance-to-Critical-Value Family (§3.7–3.12) — Test-Statistic Boundary-Distance Tier
 Sections §3.7–3.12 are one construct — the bounded distance from the test statistic to its α = 0.05 critical value, fr = δ/(1 + δ) with δ = |stat − crit| — instantiated per design: continuous (CFQ), multi-group (ANOVA-FQ), correlation (ZFQ), ordinal (OFQ), survival (SFQ), and a generic Wald fallback for designs without a native metric (WFQ). The umbrella is conceptual; the per-design instances below are what you compute.
 
-**Preliminary fragility band for the distance-to-critical-value family (tentative, v14.10.0).** For CFQ, ANOVA-FQ, ZFQ, OFQ, SFQ, and WFQ, a result is classified **unstable** when **fr < 0.5** and **stable** when **fr ≥ 0.5**. Reasoning: fr = δ/(1 + δ), so fr < 0.5 is equivalent to δ < 1. An unstable result lies within one standard error of the critical value (a shift of less than 1 SE reverses the classification); a stable result lies at least 1 SE from it. The cutoff is a declared, preliminary convention, not an empirically calibrated value, and is revisable as reference distributions accumulate. It applies within this family only and is not on the GFQ scale.
+**Operational tier and informational scope (v15.0.0).** Every metric in this family belongs to the **test-statistic boundary-distance tier** of fr, not the geometric perturbation tier (Part I). For the z-based members (ZFQ, OFQ, SFQ, WFQ), fr is a 1-to-1 deterministic function of |z| — and therefore of the two-sided p-value alone; for CFQ and ANOVA-FQ, it is a deterministic function of the test statistic given the reported degrees of freedom. When a study reports only summary statistics (HR + CI, gOR + CI, r and n, group means/SDs, F and df, or regression estimates + CI), patient-level perturbation cannot be computed without reconstructing raw data or imposing a sampling model, which would violate the framework's model-free principle. In the same spirit as the NNT analogy for nb (Part IV) and NNR for RF (Part I), these metrics do not add information beyond the reported test statistic; they re-express that statistic on a bounded SE-distance scale so the p–fr–nb triplet remains operational across all study designs. Where contingency-table counts are available, geometric perturbation quotients (GFQ) are always preferred because they carry table-geometry information that p does not.
+
+**Asymmetric nonsignificant ceiling.** Because |stat| ≥ 0, δ on the significant side is unbounded (fr approaches 1 as |stat| → ∞), whereas on the nonsignificant side δ ≤ crit, so fr is bounded above by crit / (1 + crit). For the z-based members (crit = 1.96), nonsignificant fr lies in [0, 0.662] (1.96 / 2.96 ≈ 0.662), not [0, 1].
+
+**Preliminary fragility band for the distance-to-critical-value family (tentative, v14.10.0; clarified v15.0.0).** For CFQ, ANOVA-FQ, ZFQ, OFQ, SFQ, and WFQ, a result is classified **unstable** when **fr < 0.5** and **stable** when **fr ≥ 0.5**. Reasoning: fr = δ/(1 + δ), so fr < 0.5 is equivalent to δ < 1. An unstable result lies within one standard error (or one χ-unit, for ANOVA-FQ) of the critical value; a stable result lies at least 1 unit from it. For the z-based members (crit = 1.96), fr < 0.5 is mathematically equivalent to 0.96 < |z| < 2.96 — i.e., **0.0031 < p < 0.337** is classified unstable, and p ≤ 0.0031 or p ≥ 0.337 is classified stable. The cutoff is a declared, preliminary convention, not an empirically calibrated value, and is revisable as reference distributions accumulate. It applies within this family only and is not on the GFQ scale.
 
 ### 3.7 CFQ — Continuous Fragility Quotient ⭐
 **Application**: trials comparing two continuous outcomes where m₁, m₂, s₁, s₂, n₁, n₂ are all known.
@@ -367,35 +377,36 @@ Continuous Fragility Score (distance in SE units to the p = 0.05 boundary): CFS 
 Continuous Fragility Quotient: CFQ = CFS / (1 + CFS).
 **Range**: 0 to 1.
 **Interpretation**: fr = CFQ. For example, CFQ = 0.12 means the observed t-statistic lies relatively close to the p = 0.05 boundary on the CFQ scale; smaller values indicate a less stable significance classification, larger values a more stable one.
-**Advantages**: Works directly from reported summary statistics (m₁, m₂, s₁, s₂, n₁, n₂). No raw data required. No simulated data or distributional reconstruction. Correctly respects Welch's variance structure and degrees of freedom. Provides a continuous-outcome analogue of MFQ/GFQ.
+**Advantages**: Works directly from reported summary statistics (m₁, m₂, s₁, s₂, n₁, n₂). No raw data required. No simulated data or distributional reconstruction. Correctly respects Welch's variance structure and degrees of freedom. Provides the continuous-outcome test-statistic boundary-distance counterpart to GFQ (see Distance-to-Critical-Value Family intro).
 **Base metric**: CFS = continuous fragility score (SE-unit distance between |T| and t*).
 **NBF pair**: MeCI
-**Note**: CFQ assesses fragility (stability of significance). It complements MeCI, which assesses robustness (distance from neutrality). Both should be reported for continuous outcomes. CI-only implementation note: When only a 95% CI for the mean difference is available, T and SE are reconstructed using a large-sample z-based approximation (t ≈ 1.96). Under this approximation, p and CFS/CFQ values are asymptotic. MeCI cannot be computed from a mean-difference CI alone because the crossover-point formula requires separate group means and SDs; in CI-only scenarios, report CFQ alone or reconstruct group-level summary statistics where possible.
+**Note**: CFQ assesses fragility (stability of significance). It complements MeCI, which assesses robustness (distance from neutrality). Both should be reported for continuous outcomes. CI-only implementation note: When only a 95% CI for the mean difference is available, T and SE are reconstructed using a large-sample z-based approximation (t ≈ 1.96). Under this approximation, p and CFS/CFQ values are asymptotic. MeCI cannot be computed from a mean-difference CI alone because the standardized-distance formula requires separate group means and SDs; in CI-only scenarios, report CFQ alone or reconstruct group-level summary statistics where possible.
 **Note on Paired/Matched Data:**
 For crossover trials, pre-post measurements, or matched pairs, the CFQ formula applies directly using the paired t-statistic:
 - T_paired = mean_diff / (s_diff / √n)
 - Degrees of freedom = n − 1 (paired)
 - CFS = | |T_paired| − t* |
 - CFQ = CFS / (1 + CFS)
-For MeCI in paired designs, compute the crossover point between the two measurement conditions (e.g., pre/post means and SDs, or crossover arms 1/2) using the standard crossover-point formula c = (s₁·μ₂ + s₂·μ₁)/(s₁+s₂), then MeCI = d/(1+d) where d = min(|μ₁−c|, |μ₂−c|) / √(s₁²+s₂²). MeCI in paired designs uses the group-level summary statistics of the two conditions, not the paired-differences summary.
+For MeCI in paired designs, compute the equal-standardized-distance quantity between the two measurement conditions (e.g., pre/post means and SDs, or crossover arms 1/2): d = |μ₁ − μ₂| / (s₁ + s₂) (equivalently |μ₁ − c|/s₁ = |μ₂ − c|/s₂ at c = (s₁·μ₂ + s₂·μ₁)/(s₁ + s₂)), then MeCI = d/(1 + d) = |μ₁ − μ₂| / (|μ₁ − μ₂| + s₁ + s₂). MeCI in paired designs uses the group-level summary statistics of the two conditions, not the paired-differences summary.
 
 ### 3.8 ANOVA-FQ — ANOVA Fragility Quotient  ⭐
 **Application**: One-way ANOVA with k ≥ 2 independent groups (continuous outcome, equal or unequal variances assumed by the reported F-test).
-**Definition**: Bounded (0–1) distance in √F space from the α = 0.05 classification boundary. At k = 2, √F space coincides exactly with the SE-scaled t space of CFQ; for k > 2 it serves as the analogous distance scale.
+**Definition**: Bounded (0–1) distance in √(df_b·F) (χ-scale) space from the α = 0.05 classification boundary. At k = 2 (df_b = 1), √(df_b·F) = √F coincides exactly with the SE-scaled |t| space of CFQ; for k > 2, retaining df_b preserves the Euclidean SE (χ) scale of the between-group contrast vector rather than compressing distances by 1/√df_b.
 **Formula**:
-ANOVA-FS = |√F − √F*|
+ANOVA-FS = |√(df_b·F) − √(df_b·F*)|
 ANOVA-FQ = ANOVA-FS / (1 + ANOVA-FS)
-where F* is the critical F value at α = 0.05 for the reported (df_b, df_w).
+where F* is the critical F value at α = 0.05 for the reported (df_b, df_w), with df_b = k − 1.
 **Range**: 0 to 1
 **Interpretation**: fr = ANOVA-FQ (higher = more stable classification)
 **Advantages**:
 - Model-free (uses only reported F and df)
-- Path-independent (√F geometry is unique)
-- Reduces exactly to CFQ when k = 2 and the F-test and t-test share the same variance assumption: a pooled-variance F reduces to the pooled-variance Student-t form of CFS (F = t² → √F = |t|, and √F* = t*); a Welch F reduces to the Welch-based CFQ as defined in §3.7. When variance assumptions differ (pooled-variance F vs Welch CFQ under heteroscedasticity), the correspondence is approximate, not exact.
+- Path-independent (√(df_b·F) geometry is unique)
+- Reduces exactly to CFQ when k = 2 (df_b = 1) and the F-test and t-test share the same variance assumption: a pooled-variance F reduces to the pooled-variance Student-t form of CFS (F = t² → √(1·F) = |t|, and √(1·F*) = t*); a Welch F reduces to the Welch-based CFQ as defined in §3.7. When variance assumptions differ (pooled-variance F vs Welch CFQ under heteroscedasticity), the correspondence is approximate, not exact.
+- Scale-consistent across k: as df_w → ∞, df_b·F → χ²(df_b), so √(df_b·F) keeps unit shifts commensurate with the SE scale of the rest of the distance-to-critical-value family and with the preliminary fr < 0.5 (δ < 1) band.
 - Completes the p–fr–nb triplet for one-way ANOVA designs
-**Base metric**: ANOVA-FS (raw fragility score in √F units)
+**Base metric**: ANOVA-FS (raw fragility score in √(df_b·F) / χ units)
 **NBF pair**: ANOVAη² (official robustness metric, unchanged)
-**Note**: Supersedes previous v9.6 statement that “no model-free fragility exists for k>2”. The √F transformation provides a canonical, assumption-free distance metric that satisfies all framework requirements. Effective v10.0, one-way ANOVA has a complete p–fr–nb triplet.
+**Note**: Supersedes the v10.0–v14.10.0 formula |√F − √F*| for k > 2 (unchanged for k = 2, where df_b = 1). Dividing by df_b inside √F compressed the raw distance by 1/√df_b as k grew, causing strongly significant multi-group results (e.g., df_b = 10, df_w = 1000, F = 5.0, p = 4.1 × 10⁻⁷) to score ANOVA-FS = 0.88 and fail the δ < 1 stability band; under the v15.0.0 √(df_b·F) form that same result yields ANOVA-FS = 2.78, ANOVA-FQ = 0.74 (stable). Effective v10.0 (refined v15.0.0), one-way ANOVA has a complete p–fr–nb triplet.
 **Reference**: Heston TF. Extending the Fragility Quotient to Multi-Group ANOVA via √F Geometry. (in preparation, 2025)
 
 ### 3.9 ZFQ — Fisher-z Fragility Quotient (Correlation) ⭐
@@ -467,7 +478,7 @@ Then:
 **Advantages**: Works directly from the estimate + 95% CI pair, the most common summary format in the literature. No raw data, no model refitting. Structurally identical to CFQ, ANOVA-FQ, ZFQ, OFQ, and SFQ, extending the fragility framework to designs the named metrics do not reach.
 **Base metric**: WFS
 **NBF pair**: none. Ratio estimates with a design-native metric never reach WFQ (the precedence rule routes them to native metrics with native NBF pairs). A ratio estimate with no design-native metric (e.g., a prevalence ratio or rate ratio) takes WFQ on the log scale, and no nb metric is currently defined for it; the triplet is incomplete, reported as for non-ratio estimates below. For non-ratio coefficients — slopes, differences, adjusted changes — no nb metric is currently defined: the triplet is incomplete for this design, and results are reported as p–fr plus the absolute effect size with an explicit statement that nb is unavailable. Do not improvise an nb transform; defining one is future work.
-**Note**: z reconstructed from a CI is a Wald approximation, so WFQ values are asymptotic, matching the CI-only conventions of CFQ, OFQ, and SFQ. The critical value is fixed at 1.96 (normal approximation); when the source analysis used a t-reference with small degrees of freedom, use that t-critical value in place of 1.96 and state so. Because WFQ is a deterministic monotone function of |z| alone, within this design it is a re-expression of the reported test onto the boundary-distance scale — it adds interpretive resolution near the α boundary, not information beyond the reported statistic; design-native metrics that read table geometry (GFQ) remain preferred wherever computable, per the precedence rule. Case matters in the acronym family: uppercase-W WFQ/WFS are the generic Wald metrics; lowercase-w metrics (wGFQ, wsRQ, wFDQ) are the weighted meta-analytic pooled forms, and the two groups are unrelated.
+**Note**: z reconstructed from a CI is a Wald approximation, so WFQ values are asymptotic, matching the CI-only conventions of CFQ, OFQ, and SFQ. The critical value is fixed at 1.96 (normal approximation); when the source analysis used a t-reference with small degrees of freedom, use that t-critical value in place of 1.96 and state so. Like all members of the distance-to-critical-value family (test-statistic boundary-distance tier, v15.0.0), WFQ is a deterministic monotone function of |z| alone and re-expresses the reported test onto the boundary-distance scale — adding interpretive resolution near the α boundary rather than information beyond the reported statistic; geometric perturbation quotients that read table structure (GFQ) remain preferred wherever counts are available, per the precedence rule. Case matters in the acronym family: uppercase-W WFQ/WFS are the generic Wald metrics; lowercase-w metrics (wGFQ, wsRQ, wFDQ) are the weighted meta-analytic pooled forms, and the two groups are unrelated.
 
 ## Part IV: Primary Robustness Metrics
 
@@ -529,19 +540,23 @@ where:
 
 **Formula**: Let μ₁, μ₂ be the observed group means and s₁, s₂ their standard deviations.   
 
-* Calculate the equal-standardized-distance point c (the density crossover point only when s₁ = s₂):   - c = (s₁·μ₂ + s₂·μ₁) / (s₁ + s₂), equivalently the c solving (c − μ₁)/s₁ = (μ₂ − c)/s₂   Calculate the raw distance:   - d = min(|μ₁ − c|, |μ₂ − c|) / √(s₁² + s₂²)   
-* Then apply the NBF bounding map for family consistency:   **MeCI = d / (1 + d)**   
+* The equal-standardized-distance point c (coinciding with the density crossover point only when s₁ = s₂) is c = (s₁·μ₂ + s₂·μ₁) / (s₁ + s₂), solving |c − μ₁|/s₁ = |μ₂ − c|/s₂.
+* The common standardized distance from either group mean to c is:
+  - d = |μ₁ − c| / s₁ = |μ₂ − c| / s₂ = |μ₁ − μ₂| / (s₁ + s₂)
+* Applying the NBF bounding map gives:
+  **MeCI = d / (1 + d) = |μ₁ − μ₂| / (|μ₁ − μ₂| + s₁ + s₂)**
+* Boundary cases: if s₁ = s₂ = 0, MeCI = 0 when μ₁ = μ₂ and MeCI = 1 when μ₁ ≠ μ₂; if exactly one SD is zero (e.g., s₁ = 0, s₂ > 0), d = |μ₁ − μ₂| / s₂ remains finite and well-defined.
 * **Range**: 0 to 1.  
 
-**Interpretation**: For MeCI, nb = MeCI. Low MeCI values indicate near-equivalence between groups (high population overlap, little separation); high MeCI values indicate far separation (minimal overlap, clear distinguishability).   
+**Interpretation**: For MeCI, nb = MeCI. Low MeCI values indicate near-equivalence between groups (high population overlap, little separation); high MeCI values indicate far separation (minimal overlap, clear distinguishability). Under equal variances (s₁ = s₂ = s), d = |μ₁ − μ₂|/(2s) = (Cohen's d)/2, so Cohen's d = 0.2, 0.5, 0.8, and 2.0 map to MeCI = 0.091, 0.200, 0.286, and 0.500.   
 
 **Neutrality**: μ₁ = μ₂ (both means coincide with c; d = 0, MeCI = 0).   
 
 **Pairs with**: CFQ   
 
-**Assumption**: Crossover-point calculation assumes approximately normal group distributions. For heavily skewed or multimodal distributions, interpret with caution.   
+**Assumption**: The equal-standardized-distance interpretation assumes approximately symmetric, unimodal group distributions. For heavily skewed or multimodal distributions, interpret with caution.   
 
-**Note**: Primary robustness metric for continuous outcomes. MeCI captures population-level distributional separation independent of α thresholds and sample size, complementing CFQ which measures fragility of the corresponding significance classification. The underlying distance quantity d follows the definition in Heston (2025); the canonical NBF form applies the x/(1+x) bounding map for consistency with the rest of the NBF family (DNB, DTI, ORQ). CI-only implementation note: MeCI cannot be computed from a published mean-difference CI alone, as the crossover-point formula requires separate group means and SDs. In CI-only scenarios, report CFQ alone or reconstruct group-level summary statistics where possible.
+**Note**: Primary robustness metric for continuous outcomes. MeCI captures population-level distributional separation independent of α thresholds and sample size, complementing CFQ which measures fragility of the corresponding significance classification. In its v15.0.0 form, MeCI directly instantiates the general NBF template |T − T₀| / (|T − T₀| + S) with T = μ₁ − μ₂, T₀ = 0, and fixed scale S = s₁ + s₂. This supersedes the v10.0–v14.10.0 form d = min(|μ₁ − c|, |μ₂ − c|) / √(s₁² + s₂²) (which followed the raw-distance numerator of Heston 2025, SSRN 5535978): taking the unstandardized minimum placed the smaller SD in the numerator while dividing by √(s₁² + s₂²), causing MeCI to collapse toward 0 under strong heteroscedasticity (e.g., μ₁ = 0, s₁ = 0.01 vs μ₂ = 50, s₂ = 10 yielded MeCI = 0.005 despite 5-SD separation, whereas the v15.0.0 form yields d = 4.995, MeCI = 0.833). CI-only implementation note: MeCI cannot be computed from a published mean-difference CI alone, as the formula requires separate group means and SDs. In CI-only scenarios, report CFQ alone or reconstruct group-level summary statistics where possible.
 
 ### 4.4 DTI — Distance to Independence ⭐
 
@@ -570,7 +585,7 @@ where:
 **Application**: Single-arm proportion vs benchmark analyses (e.g., single-arm response rates or agreement vs benchmark) when only k, n_relevant, and p₀ are available.  
 **Definition**: Proportion-NBF measures geometric distance between an observed single-arm proportion and a benchmark proportion p₀. It is the NBF counterpart to BFQ when only k, n_relevant, and p₀ are available.  
 **Formula**: 
-- Let k = number of successes, n_relevant = total number of trials, p̂ = observed_proportion = k / n_relevant, p₀ = benchmark proportion used in the one-sided exact binomial test, and S = √[ p₀ × (1 − p₀) ]  (fixed, sample-independent scale; provisional — see changelog). 
+- Let k = number of successes, n_relevant = total number of trials, p̂ = observed_proportion = k / n_relevant, p₀ = benchmark proportion used in the one-sided exact binomial test, and S = √[ p₀ × (1 − p₀) ]  (fixed, sample-independent scale; Part II table reconciled in v15.0.0). 
 - Then:  Proportion-NBF = |p̂ − p₀| / (|p̂ − p₀| + S).  
 **Range**: 0 to 1.  
 **Interpretation**: Identical to all NBF metrics. Values near 0 indicate data lying on the neutrality boundary. Values above 0.50 reflect far separation from neutrality.  
@@ -682,7 +697,7 @@ This family is distinct from the reallocation metrics (GFI/GFQ, cGFI: N fixed, p
 **Output**: Integer count → **FDQ = min(1, FD / m)**, where **m is the smallest margin of the observed table**, m = min(n_A, n_B, a + c, b + d), computed before any edit. FDQ is the fraction of the trial's scarce resource — the rarer outcome or the smaller arm, whichever binds — that must be added or removed to change the significance classification. The denominator is a property of the observed table, not of the witness path, so FDQ inherits FD's path-independence and needs no tie rule. **Bound**: for a significant baseline FD ≤ m always holds (deleting the entire smallest margin yields a degenerate table with p = 1, at cost m), so FDQ ∈ (0, 1] exactly. For a nonsignificant baseline the crossing typically adds into the scarce margin, which the margin does not bound; FD may then exceed m and FDQ is **capped at 1.0 and flagged "margin-limited"**. The cap is a margin phenomenon, not a sample-size phenomenon: in the exhaustive N ≤ 60 enumeration (628,055 nondegenerate tables) it occurs only when m ≤ 8 (82% of nonsignificant tables at m = 1, 0.3% at m = 8) and never when m ≥ 9; in the 164-trial reference corpus 2 tables (1.2%) are capped, both nonsignificant with m = 2. Always report the raw FD and the witness table beside FDQ. **Scale note**: FDQ is not on the GFQ scale — GFQ remains GFI / N (fraction of the sample reallocated) because that sentence is the one readers compare with FQ and MFQ; FDQ answers a different question (fraction of the binding resource edited), and the two are not numerically interchangeable. N-denominated quotients (FQ, MFQ, GFQ, and the former FD / N) understate the perturbation in rare-event trials, where most of N could not have contributed to the flip; FDQ is the correction. *(FDQ was defined as FD / N in v13.4.0–13.7.0; redefined v13.8.0.)*
 **Mechanism**: The edit path that attains FD is reported alongside the count as **additions**, **deletions**, or **mixed**. For significant tables the nearest crossing is usually reached by additions (diluting the effect); for nonsignificant tables usually by deletions; mixed paths occur. For nonsignificant baselines the nearest significant table may lie across neutrality (the effect direction reverses on the way to significance), so the search must cover both directions of effect, not only the observed one.
 **Relation to the p–fr–nb framework**: FD is an fr-type (significance-boundary) metric. It says nothing about nb (distance from neutrality); RQ is kept separate and reported alongside it.
-**Interpretive claim (Heston)**: The author's position is that FD is the primary measure of perturbation fragility for a 2×2 table — the true minimum — because it removes the artificial constraints imposed by the index metrics — fixed N (GFI, FI, MFI, SFI), fixed margins (UFI), and single-arm toggling (FI, MFI, SFI). Every other integer fragility count is the same question asked under an added constraint, and each therefore bounds FD from above (see ordering below). This is stated as the author's interpretive position, not as an empirical finding.
+**Interpretive claim and operational hierarchy (Heston; clarified v15.0.0)**: The author's theoretical position is that FD is the fundamental perturbation-fragility quantity for a 2×2 table — the unconstrained L1 minimum (envelope) — because it removes the artificial constraints imposed by the index metrics: fixed N (GFI, FI, MFI, SFI), fixed margins (UFI), and single-arm toggling (FI, MFI, SFI). Every other integer fragility count asks the same question under an added constraint and therefore bounds FD from above (see ordering below). Operationally, however, **GFQ (§3.3) remains the primary fr coordinate of the p–fr–nb triplet for 2×2 tables** until FDQ reference distributions and interpretation bands are empirically validated; FD and FDQ are reported alongside GFQ as secondary companions (especially informative in rare-event trials where N-denominated quotients compress the perturbation). This distinction between theoretical envelope and operational triplet coordinate is stated explicitly to prevent hierarchy ambiguity.
 **Computation**: Directed search over the four useful unit moves (for a significant table, the four edits that pull the arm rates together; for a nonsignificant table, the four that push them apart, with both direction sets searched where the crossing may lie beyond neutrality). Exact over all 1- and 2-move mixes (bisection on the edit count, then a full scan of splits); grid-bounded over 3- and 4-move mixes (coarse simplex grid, yielding an upper bound); the GFI witness (2·GFI edits) is included as a candidate. The result is exhaustively certified by enumerating every table in the signed L1 ball below the answer whenever that enumeration is feasible (row budget ≤ 30 million rows); otherwise it is reported as exact over ≤ 2-move mixes and an upper bound overall. Reference implementation: `fragility_metrics_nGFI.py` r5 (22-AUG-2026).
 
 #### **aFD — Addition-only Fragility Distance** *(formerly aGFI)*
@@ -872,10 +887,10 @@ These can diverge. A knowledgeable student can score poorly (bad luck on questio
 
 | Score | Mastery | Triplet | Interpretation |
 |-------|---------|---------|----------------|
-| 61% | 30% | p-sig, fr-unstable, nb-near **(Pattern 1,1,0)** | **Barely passed with minimal knowledge.** The pass is legitimate but mastery is negligible. **Thin evidence**—potentially real mastery, but trivial competence. Do not certify for practice. |
+| 61% | 30% | p-sig, fr-unstable, nb-near **(Pattern 1,1,0)** | **Barely passed with minimal separation from chance.** The pass is legitimate, but both stability and separation from baseline are low. **Thin evidence**—replicate and judge against the declared threshold before relying on it. |
 | 61% | 55% | p-sig, fr-unstable, nb-intermediate | Barely passed, knows something. **Inconclusive**—may or may not replicate. |
 | 61% | 85% | p-sig, fr-unstable, nb-far | Barely passed despite strong knowledge. Unlucky draw of questions. **Underpowered true positive**—effect is real but study was too small to detect it reliably. |
-| 85% | 30% | p-sig, fr-stable, nb-near | Passed easily but knows little. Test was too easy. **Statistically robust but trivial mastery**—overpowered detection of negligible competence. |
+| 85% | 30% | p-sig, fr-stable, nb-near | Passed easily with small separation from baseline mastery. **Statistically stable pass, small geometric separation**—whether that separation is enough depends on the declared clinical threshold (MID). |
 | 85% | 55% | p-sig, fr-stable, nb-intermediate | Solid pass, moderate knowledge. **Good evidence of real, modest mastery.** |
 | 85% | 85% | p-sig, fr-stable, nb-far | Clear pass, clear mastery. **Compelling evidence. This is the goal.** |
 
@@ -894,7 +909,7 @@ These can diverge. A knowledgeable student can score poorly (bad luck on questio
 
 In exams: limited questions, bad luck, wrong format, test too easy or too hard.  
 
-In studies: small samples, high variance, inadequate power, overpowered detection of trivial effects.  
+In studies: small samples, high variance, inadequate power, or high power detecting small absolute effects whose clinical importance depends on baseline risk and the declared MID.  
 
 The p-value (pass/fail) captures only part of the picture. Complete statistical evidence requires all three dimensions.  
 
@@ -914,7 +929,7 @@ The two conditions cover disjoint cases: GFI = 1 with GFQ ≥ 0.01 occurs exactl
 
 The band is stated for GFQ, the recommended default quotient for 2×2 tables (§3.3). Native quotients for other designs are not on the GFQ scale and are interpreted within each design family.
 
-**Preliminary fragility band for the distance-to-critical-value family (tentative, v14.10.0).** For CFQ, ANOVA-FQ, ZFQ, OFQ, SFQ, and WFQ, a result is classified **unstable** when **fr < 0.5** and **stable** when **fr ≥ 0.5**. Reasoning: fr = δ/(1 + δ), so fr < 0.5 is equivalent to δ < 1. An unstable result lies within one standard error of the critical value (a shift of less than 1 SE reverses the classification); a stable result lies at least 1 SE from it. The cutoff is a declared, preliminary convention, not an empirically calibrated value, and is revisable as reference distributions accumulate. It applies within this family only and is not on the GFQ scale. Native quotients outside that family and outside GFQ remain qualitative — lower = less stable, higher = more stable.
+**Preliminary fragility band for the distance-to-critical-value family (tentative, v14.10.0; clarified v15.0.0).** For CFQ, ANOVA-FQ, ZFQ, OFQ, SFQ, and WFQ (the test-statistic boundary-distance tier of fr), a result is classified **unstable** when **fr < 0.5** and **stable** when **fr ≥ 0.5**. Reasoning: fr = δ/(1 + δ), so fr < 0.5 is equivalent to δ < 1. An unstable result lies within one standard error (or one χ-unit, for ANOVA-FQ) of the critical value; a stable result lies at least 1 unit from it. For the z-based members (ZFQ, OFQ, SFQ, WFQ, crit = 1.96), this band is mathematically equivalent to classifying **0.0031 < p < 0.337** as unstable (and p ≤ 0.0031 or p ≥ 0.337 as stable), and nonsignificant fr is bounded above by 1.96/2.96 ≈ 0.662 rather than 1.0. Because this tier re-expresses the test statistic rather than reading table geometry, treat the band as an SE-distance boundary convention rather than independent geometric perturbation evidence. The cutoff is declared, preliminary, and revisable as reference distributions accumulate; it applies within this family only and is not on the GFQ scale. Native quotients outside that family and outside GFQ remain qualitative — lower = less stable, higher = more stable.
 
 #### Behavior at very large N (fixed proportions)
 
@@ -928,7 +943,7 @@ When a 2×2 table grows with its event proportions and allocation ratio held fix
 - **MFQ → ARR** as N → ∞. Toggling k outcomes within the modified arm moves that arm's proportion by k/n_mod; the classification flips when the residual difference falls to about 1.96·SE, and SE is of order N^(−1/2), so FI/n_mod → ARR with a correction of order N^(−1/2).
 - **GFQ → a value fixed by f, p_A, and p_B alone.** Under the normal approximation the minimizing ray is the between-arm transfer of events, and the limit is ARR·f(1 − f)/[(1 − p_A)(1 − f) + (1 − p_B)f]; for uncommon events this is approximately **f(1 − f)·ARR = RQ/4**, and at 1:1 allocation approximately **ARR/4**. Derivation is normal-approximation; one certified check: the French COVID-19 mRNA vaccination cohort (Semenzato et al., JAMA Netw Open 2025;8(12):e2546822), table (98,429; 22,669,117; 32,662; 5,899,781), N = 28,699,989, f = 0.793, ARR = 0.00118: certified GFI = 5,302 over 112,423,608 candidate margin pairs, GFQ = 0.000185; predicted limit 0.000194 (rare-event form) and 0.000195 (general form); RQ = 0.000776 = 4f(1 − f)·ARR exactly; MFQ = 0.00112 against ARR = 0.00118.
 
-**Reading of the fragility band at very large N.** Every perturbation quotient has two components: a precision term of order N^(−1/2), which is the part that behaves like sampling instability, and an effect-size floor that does not shrink with N. Mega-trials remove the first and expose the second. Consequently, when N is very large a GFQ below 0.01 reports a small absolute effect, not a shaky classification: at 1:1 allocation with uncommon events, GFQ < 0.01 corresponds approximately to ARR < 0.04 (NNT above 25). The unstable label remains correct under the band definition — one percent of the sample reallocated would reverse the classification — but the "replicate / more data" prescriptions in the strength-of-evidence tables do not apply, because further data cannot move a quotient that has already reached its limit. The corresponding pattern for a mega-trial with a small absolute effect is significant–unstable–near, and its correct action is the one already listed for near nb: report the absolute effect size and question clinical relevance. In this regime fr tends toward a function of nb (GFQ → RQ/4 for uncommon events); the two axes remain distinct at every finite N through the precision term, which is why both are still reported.
+**Reading of the fragility band at very large N.** Every perturbation quotient has two components: a precision term of order N^(−1/2), which is the part that behaves like sampling instability, and an effect-size floor that does not shrink with N. Mega-trials remove the first and expose the second. Consequently, when N is very large a GFQ below 0.01 reports a small absolute effect, not a shaky classification: at 1:1 allocation with uncommon events, GFQ < 0.01 corresponds approximately to ARR < 0.04 (NNT above 25). The unstable label remains correct under the band definition — one percent of the sample reallocated would reverse the classification — but the "replicate / more data" prescriptions in the strength-of-evidence tables do not apply, because further data cannot move a quotient that has already reached its limit. The corresponding pattern for a mega-trial with a small absolute effect is significant–unstable–near, and its correct action is the one already listed for near nb: report the absolute effect size and judge it against the declared MID in the clinical layer. In this regime fr tends toward a function of nb (GFQ → RQ/4 for uncommon events); the two axes remain distinct at every finite N through the precision term, which is why both are still reported.
 
 **What stays informative.** GFQ, MFQ, and RQ retain magnitude information at any N because their limits are functions of the effect. The absolute risk reduction, the number needed to treat, and the confidence-interval bound against a declared harm margin (a MID-type threshold, outside the triplet) are the companion quantities for a large-N report. Relative measures (RR, HR, OR) do not disclose baseline risk and can read as large when the absolute difference is small; at very large N they share with the p-value the property of hiding their denominator.
 
@@ -940,18 +955,20 @@ When a 2×2 table grows with its event proportions and allocation ratio held fix
 |----|---|---|----|-----|-----|-----|----|----|-----|-----|  
 | 0.0018 | 0.0092 | 0.0188| 0.0525| **0.0746**| 0.1358| **0.2274**| 0.2875| 0.4322| 0.4942| 0.5825 |  
 
-Proposed Empirical Cutoffs:  
+Proposed Empirical Cutoffs (unstratified geometric tertiles):  
 Near (close to neutrality):    RQ <  0.075   
-Intermediate:                  RQ  0.075  -  0.227   
-Far (far from neutrality):     RQ >  0.227   
+Intermediate:                  RQ  0.075 to < 0.227   
+Far (far from neutrality):     RQ ≥  0.227   
 
 | Range     | Distance from Neutrality |  
 | --------- | ------------------------ |  
 | < 0.075    | **Near** — close to neutrality   |  
-| 0.075-0.227 | **Intermediate** — intermediate separation   |  
+| 0.075 to < 0.227 | **Intermediate** — intermediate separation   |  
 | ≥ 0.227    | **Far** — far from neutrality      |  
 
 **Terminology note**: These bands are named **near / intermediate / far** to describe the distance being measured. The earlier labels weak / moderate / strong are deprecated: they implied that a low nb was an inferior result, when a low nb paired with a stable, nonsignificant result is in fact the favorable pattern for a no-effect claim.
+
+**Geometric scope and baseline-risk boundary (v15.0.0)**: The 0.075 and 0.227 cutoffs are unstratified geometric benchmarks on the 2×2 table space, not context-free thresholds of clinical triviality. Because RQ = 4f(1 − f)·ARR (§4.1), `near` (RQ < 0.075) corresponds to ARR < 7.5% (NNT > 13.3) at 1:1 allocation and ARR < 10% (NNT > 10) at 3:1 allocation. In low-baseline-risk clinical settings (such as all-cause mortality, stroke, or vaccine efficacy), a 2%–5% absolute risk reduction sits inside the `near` RQ band yet can exceed the declared MID several-fold. The `near / intermediate / far` labels therefore remain strictly geometric descriptions of absolute table separation; clinical importance is adjudicated exclusively against the declared MID (with level of decision) in the clinical layer (v14.9.0).
 
 **Retired pattern names**: Patterns are named significance-fragility-robustness using the current labels, as in **significant-unstable-near**. The earlier **significant-fragile-weak (SFW)** form is retired. It denotes the same pattern and appears throughout the published corpus, including the hub paper; cite it as significant-unstable-near going forward.
 
@@ -966,16 +983,16 @@ The following strength-of-evidence tables are calibrated for 2×2 binary trials 
 |-----------|------------|----------------|-----------|--------|
 | **Stable** | **Far** (RQ high) | Significant, robust, large effect | Reliable detection of substantial effect. | ✅ **Strong Evidence** if effect size clears clinical threshold |
 | Stable | Intermediate | Stable significance with intermediate effect | Reliable detection of modest effect. Clinical significance depends on absolute benefit and baseline risk. | ✅ **Consider** if effect size clears clinical threshold |
-| Stable | **Near** (RQ low) | Stable significance but near neutrality | Trivial effect reliably detected. Statistically significant ≠ clinically meaningful. | ⚠️ **Caution** - effect too small |
+| Stable | **Near** (RQ low) | Stable significance with small absolute separation | Small absolute separation reliably detected. Statistically significant ≠ clinically meaningful; clinical importance depends on baseline risk and declared MID. | ⚠️ **Judge against MID** — small absolute separation; confirm clinical relevance |
 | **Unstable** | **Far** | Unstable significance far from neutrality | Significant but easily overturned. Effect appears real. | ⚠️ **Caution** - verify in larger sample |
 | Unstable | Intermediate | Classic unstable result | Effect of uncertain magnitude. Could be real, could be noise. | ⚠️ **Replicate** before use |
-| Unstable | **Near** | Pattern (1,1,0) | **Thin evidence.** Effect uncertain. Significant p-value provides false confidence. | ⛔ **Remain Skeptical** |
+| Unstable | **Near** | Pattern (1,1,0) | **Thin evidence.** Classification unstable and absolute separation small; significant p-value alone does not support action. | ⛔ **Remain Skeptical** — replicate and judge against MID |
 
 **When p > 0.05 (statistically nonsignificant)**
 
 | Fragility | Robustness | Interpretation | Diagnosis | Action |
 |-----------|------------|----------------|-----------|--------|
-| **Stable** | **Near** (RQ low) | Stable nonsignificance near neutrality | **Strong evidence of no effect.** Reliable null result. Effect truly absent or negligible. | ✅ **Trust** the null |
+| **Stable** | **Near** (RQ low) | Stable nonsignificance near neutrality | **Strong evidence of no substantial effect.** Reliable null classification with small absolute separation from neutrality (judge residual uncertainty against declared MID). | ✅ **Trust** the null |
 | Stable | Intermediate | Stable nonsignificance with intermediate effect | Possible effect not reaching significance. Directionally consistent but underpowered. | ⚠️ **Consider** replication if clinically important |
 | Stable | **Far** (RQ high) | Stable nonsignificance yet far from neutrality | **Severely underpowered.** Effect clearly exists but remains nonsignificant. Design inadequate to detect real effect. | ⛔ **Underpowered** - need larger trial |
 | **Unstable** | **Near** | Unstable nonsignificance near neutrality | Likely true negative, but the classification does not hold. Probably no effect. Leans toward null. | ✅ **Likely null** (low confidence) |
@@ -986,24 +1003,24 @@ The following strength-of-evidence tables are calibrated for 2×2 binary trials 
 
 **Key:**
 - **Fragility:** unstable = small outcome changes flip significance; stable = robust to outcome changes. Banded as GFI = 1 or GFQ < 0.01 (see Quantitative Thresholds above).
-- **Robustness:** RQ terciles based on null hypothesis distribution (RR=1.0): near (bottom tercile, indistinguishable from neutrality), intermediate (middle tercile), far (top tercile, clearly separated from neutrality)
+- **Robustness:** RQ unstratified geometric tertiles (n = 118 real trials + 1M mixed simulated trials): near (< 0.075, small absolute separation from neutrality), intermediate (0.075 to < 0.227), far (≥ 0.227, large absolute separation from neutrality). Strictly geometric — clinical importance is judged against the declared MID in the clinical layer.
 
-**Critical Note:** *These classifications assess statistical robustness and proximity to neutrality. Always evaluate absolute effect sizes (NNT, risk difference, absolute risk reduction) and baseline risk before clinical application. A statistically robust finding with clinically negligible absolute magnitude still warrants caution.*  
+**Critical Note:** *These bands assess statistical classification stability and geometric separation from neutrality, not clinical importance. Because RQ = 4f(1 − f)·ARR, low-baseline-risk trials with clinically vital absolute reductions (e.g., ARR = 3%–5% for mortality) still sit in the near RQ band. Always report the absolute effect size in clinical units (ARR, NNT, mean difference) and judge it against a declared MID (with level of decision) in the clinical layer.*  
 
 **Quick Reference: What Went Wrong?**
 
 | Pattern | Problem | Solution |
 |---------|---------|----------|
-| p-sig, fr-stable, nb-near | Trivial effect reliably detected | Question clinical relevance; report absolute effect size |
+| p-sig, fr-stable, nb-near | Small absolute separation reliably detected | Report absolute effect size and judge against declared MID (clinical layer); do not infer clinical importance from p or relative risk alone |
 | p-sig, fr-unstable, nb-far | Underpowered for real effect | Replicate with adequate power |
-| p-sig, fr-unstable, nb-near **(Pattern 1,1,0)** | **Evidence consistent with a trivial effect** | **Treat as clinically negligible unless replicated with an nb farther from neutrality.** |
+| p-sig, fr-unstable, nb-near **(Pattern 1,1,0)** | **Thin evidence: unstable classification with small absolute separation** | **Do not rely on p alone; replicate and evaluate absolute effect size against the declared MID.** |
 | p-nonsig, fr-stable, nb-far | Severely underpowered despite real effect | Redesign with proper power calculation |
 | p-nonsig, fr-unstable, nb-far | Underpowered, missed real effect | Replicate with adequate power |
 | p-nonsig, fr-stable, nb-near | Nothing wrong—correct null finding | Trust the null |
 | p-sig, fr-unstable, nb-intermediate | Classic borderline result—uncertain magnitude | Replicate before clinical implementation |
 | p-nonsig, fr-unstable, nb-intermediate | Inconclusive—cannot distinguish null from missed effect | Need more data to resolve |
 
-*Note: This table highlights problematic patterns requiring action. Omitted patterns (p-sig with stable+far, stable+intermediate, or unstable+intermediate) represent acceptable findings when absolute effects are clinically meaningful.*
+*Note: This table highlights key problematic patterns (plus the benchmark true null). Omitted significant patterns (p-sig with stable+far or stable+intermediate) represent acceptable findings when absolute effects clear the declared clinical threshold.*
 
 ## Part IX: Key Relationships & Validation  
 
@@ -1016,7 +1033,7 @@ DFQ  = DFI / n_relevant
 BFQ  = BFI / n_relevant  (with n_relevant = n in single-arm designs)  
 CFQ  = CFS / (1 + CFS)  
 PFI  = 4·|x| / N  
-ANOVA-FQ = ANOVA-FS / (1 + ANOVA-FS)  
+ANOVA-FQ = ANOVA-FS / (1 + ANOVA-FS),  ANOVA-FS = |√(df_b·F) − √(df_b·F*)|
 ZFQ      = D / (1 + D)
 OFQ      = | |z_WMW| − 1.96| / (1 + | |z_WMW| − 1.96|)
 SFQ      = | |z_HR| − 1.96| / (1 + | |z_HR| − 1.96|)
@@ -1068,15 +1085,17 @@ The modern statistical evidence framework consists of three complementary dimens
 
 1. **PROBABILITY** (p):  the p-value from the design's significance test — compatibility of the observed data with the null (no effect). Lower p = stronger evidence against no effect. Determines a study's significance classification: p < 0.05 = significant, p ≥ 0.05 = not significant.
 
-2. **FRAGILITY** (quotient-based): What proportion must change to flip p?  
-   * Binary/diagnostic/benchmark: FQ, MFQ, GFQ, DFQ, BFQ, PFI  
-   * Edit-distance count form (2×2, optional): FD (with FDQ = min(1, FD / m), m = smallest margin of the observed table) — the unconstrained minimum number of single-patient additions or removals that crosses p = 0.05; aFD and dFD are its addition-only and deletion-only constrained versions. Significance-boundary (fr-type) metrics; they do not address nb.
-   * Continuous (two-group): CFQ (with CFS as the underlying SE-scale distance)  
-   * Continuous (multi-group): ANOVA-FQ  
-   * Ordinal: OFQ (Wilcoxon-Mann-Whitney / proportional odds)
-   * Survival: SFQ (Cox regression hazard ratios)
-   * Correlation: ZFQ (Fisher-z distance from the α=0.05 boundary)
-   * Generic Wald fallback (regression coefficients, trend slopes, risk differences, adjusted changes — only when no design-native metric applies): WFQ (with WFS as the underlying SE-scale distance). For non-ratio estimates and for ratio estimates without a design-native metric, no nb partner is defined; report p–fr plus absolute effect size and state that nb is unavailable.
+2. **FRAGILITY** (quotient-based, two operational tiers as of v15.0.0): How close is the significance classification to flipping?  
+   * **Tier 1 — Geometric perturbation quotients** (read count/table structure; carry information beyond p):
+     * Binary/diagnostic/benchmark: GFQ, DFQ, BFQ, PFI (plus secondary MFQ, legacy FQ)  
+     * Edit-distance count form (2×2, optional): FD (with FDQ = min(1, FD / m), m = smallest margin of the observed table) — the unconstrained minimum number of single-patient additions or removals that crosses p = 0.05; aFD and dFD are its addition-only and deletion-only constrained versions. Significance-boundary (fr-type) metrics; they do not address nb.
+   * **Tier 2 — Test-statistic boundary-distance quotients** (re-express the reported test statistic on a bounded SE/χ distance scale when count perturbation is unavailable; add boundary resolution rather than information beyond the reported test statistic):
+     * Continuous (two-group): CFQ (with CFS as the underlying SE-scale distance)  
+     * Continuous (multi-group): ANOVA-FQ (χ-scale distance |√(df_b·F) − √(df_b·F*)|)  
+     * Ordinal: OFQ (Wilcoxon-Mann-Whitney / proportional odds)
+     * Survival: SFQ (Cox regression hazard ratios)
+     * Correlation: ZFQ (Fisher-z distance from the α=0.05 boundary)
+     * Generic Wald fallback (regression coefficients, trend slopes, risk differences, adjusted changes — only when no design-native metric applies): WFQ (with WFS as the underlying SE-scale distance). For non-ratio estimates and for ratio estimates without a design-native metric, no nb partner is defined; report p–fr plus absolute effect size and state that nb is unavailable.
    * For each design, the native fragility quotient q_m (e.g., GFQ, CFQ) is computed directly from the observed data and serves as fr, the fragility coordinate of the p–fr–nb triplet.
 
 3. **ROBUSTNESS** (NBF-based): How far from neutrality?  
@@ -1120,21 +1139,22 @@ The robustness and fragility dimensions at the meta-analytic level are not separ
 **Pairs with**: wGFQ.
 
 #### wGFQ — Weighted Global Fragility Quotient ⭐
-**Application**: Meta-analytic fragility for binary outcomes; the pooled proportion-to-flip across component studies.
-**Formula**: wGFQ = Σ(GFQ_i · w_i), where GFQ_i = GFI_i / N_i (§3.3) and GFI_i is computed per the Dijkstra two-phase calculator (Fragility Metrics Toolkit, Zenodo 10.5281/zenodo.17254763), and w_i is the N-proportional weight.
+**Application**: N-weighted average component-trial fragility across a binary-outcome meta-analysis; the pooled proportion of patients required to flip the individual significance classifications of the contributing trials.
+**Formula**: wGFQ = Σ(GFQ_i · w_i) = (Σ GFI_i) / (Σ N_j), where GFQ_i = GFI_i / N_i (§3.3), GFI_i is computed per the Dijkstra two-phase calculator (Fragility Metrics Toolkit, Zenodo 10.5281/zenodo.17254763), and w_i = N_i / ΣN_j is the N-proportional weight.
 **Range**: 0 to 1.
-**Neutrality**: not applicable (fragility metric; higher = more stable classification).
+**Neutrality**: not applicable (fragility metric; higher = more stable component-trial classifications).
 **Pairs with**: wsRQ.
+**Scope note — component-trial fragility vs. synthesis-level fragility (v15.0.0)**: Because wGFQ = (Σ GFI_i)/(Σ N_j) aggregates unsigned individual-trial distances to each trial's own p = 0.05 threshold, it quantifies **average component-trial fragility** (the stability of the underlying evidence base), **not** the classification stability of the pooled meta-analytic p-value. Unlike wsRQ — which is signed and genuinely pools net separation direction across studies — wGFQ does not account for directional consistency across trials: ten individually nonsignificant trials near p = 0.06 (GFI_i = 1 each, low wGFQ) can pool to a strongly significant meta-analysis (p < 10⁻⁵), and conversely ten strongly null small trials (high individual GFI_i) can pool to a borderline p = 0.049. The same component-trial scope applies to wFDQ below. When stability of the pooled meta-analytic classification itself is also required, report WFQ (Tier 2, §3.12) computed from the pooled effect estimate and 95% CI — or a model-specific meta-analytic fragility index with its variance estimator declared — alongside wGFQ.
 
 #### wFDQ — Weighted Fragility Distance Quotient
-**Application**: Meta-analytic pooling of FDQ across component 2×2 tables.
-**Formula**: wFDQ = Σ min(FD_i, m_i) / Σ m_i, where m_i is the smallest margin of study i. Equivalent to weighting each FDQ_i by m_i / Σm_j: total edits over total scarce resource.
-**Weight operator**: margin-proportional, **not** N-proportional. FDQ is denominated in the scarce margin, so pooling in the same unit preserves its meaning (the pooled value is the fraction of the pooled scarce resource that must be edited); N-weighting would let a tiny-margin trial enter at the weight of its non-events. Each quotient is pooled in the unit it is denominated in — GFQ in patients (wGFQ, N-weights), FDQ in scarce margin (wFDQ, margin weights). Both remain estimator-independent.
+**Application**: Margin-weighted average component-trial FDQ across component 2×2 tables.
+**Formula**: wFDQ = Σ min(FD_i, m_i) / Σ m_i, where m_i is the smallest margin of study i. Equivalent to weighting each FDQ_i by m_i / Σm_j: total component-trial edits over total scarce resource.
+**Weight operator**: margin-proportional, **not** N-proportional. FDQ is denominated in the scarce margin, so pooling in the same unit preserves its meaning (the pooled value is the fraction of the pooled scarce resource that must be edited across component trials); N-weighting would let a tiny-margin trial enter at the weight of its non-events. Each quotient is pooled in the unit it is denominated in — GFQ in patients (wGFQ, N-weights), FDQ in scarce margin (wFDQ, margin weights). Both remain estimator-independent and share the component-trial scope noted under wGFQ.
 **Range**: 0 to 1. Capped trials contribute their whole margin and no more.
 
 These pooled weighted scalars (wsRQ, wGFQ) are the **primary** meta-analytic operationalization. Pooling is performed over the per-study metrics, **not** by summing events and non-events into a single pooled 2×2 table.
 
-**Worked regression values (Zuin et al. PE-thrombolysis reanalysis; 10 trials for all-cause mortality, 9 trials for major bleeding):** mortality wsRQ = −0.011457, wGFQ = 0.018857; bleeding wsRQ = +0.054340, wGFQ = 0.022637. Both outcomes pool to unstable and near neutrality.
+**Worked regression values (Zuin et al. PE-thrombolysis reanalysis; 10 trials for all-cause mortality, 9 trials for major bleeding):** mortality wsRQ = −0.011457, wGFQ = 0.018857; bleeding wsRQ = +0.054340, wGFQ = 0.022637. Both outcomes sit near neutrality on wsRQ (|wsRQ| < 0.075), with average component-trial fragility wGFQ of 1.9% and 2.3%.
 
 A practical advantage: sRQ/RQ and GFQ are computed independently of the P-value and of the between-study variance estimator, so the pooled scalars do not shift when a meta-analytic FI shifts under different model choices (fixed vs. random effects, REML vs. DerSimonian-Laird, HKSJ CI adjustment). The N-proportional weight operator preserves this estimator-independence; inverse-variance or Mantel–Haenszel weighting would not. See Heston TF, *Reverse Fragility in Cochrane Meta-Analyses with P Values 0.05 to 0.20 Requires a Robustness Dimension*, Internet Med J. 2026;1:e19741629 (doi:10.5281/zenodo.19741629).
 
@@ -1147,14 +1167,15 @@ A prior operationalization (v11.1.2) sorted each nonsignificant meta-analysis in
 
 The framework's metrics are organized into families to give the standing methods-note series a principled per-family structure. Family boundaries:
 
-- **FQ family** (native fragility quotients): GFQ, MFQ, CFQ, SFQ, BFQ
-- **RQ family** (NBF robustness, independence/risk axis): RQ, sRQ, SRQ, MHQ
-- **Meta-analytic variants** (N-weighted pooled scalars + weight operator): wsRQ, wGFQ, weight operator w_i
+- **FQ family (Tier 1 — geometric perturbation quotients)**: GFQ, DFQ, BFQ, PFI (with secondary/legacy MFQ and FQ retained for FI-count comparability)
+- **RQ family** (contingency-table NBF robustness, independence / marginal-homogeneity axis): RQ, sRQ, MHQ
+- **Meta-analytic variants** (pooled scalars + weight operators): wsRQ, wGFQ (N-weighted, w_i = N_i/ΣN_j), wFDQ (margin-weighted, m_i/Σm_j)
 - **Index forms** (raw counts/distances): GFI, FI, MFI, SFI, UFI, PFI, NDI (NDI is the sole robustness-target member — it counts moves to neutrality rather than to significance)
 - **Fragility distance family (FD family)** (N free; unit = one patient added to or removed from any cell; Fisher's exact): FD (the fragility distance — the unconstrained L1 minimum and primary member), aFD (additions only), dFD (deletions only), with quotient FDQ = min(1, FD / m), m the smallest margin of the observed table (margin-limited cap flagged), and pooled form wFDQ = Σ min(FD_i, m_i) / Σ m_i. Distinct from the reallocation family (GFI, cGFI: N fixed) and the toggle family (FI, MFI, SFI, UFI: N fixed, within-arm or fixed-margin) — those are indices (constrained path lengths in moves); FD is the distance (unconstrained L1 minimum in patients). Ordering: FD ≤ aFD, FD ≤ dFD, FD ≤ 2·GFI.
 
-- **Distance-to-critical-value family** (fragility, form δ/(1+δ) with δ = |test statistic − α-critical value|): CFQ, ANOVA-FQ, ZFQ, OFQ, SFQ, WFQ (generic Wald fallback; base metric WFS) — one construct instantiated per design; each keeps its own statistic and critical value.
+- **Distance-to-critical-value family (Tier 2 — test-statistic boundary-distance quotients)** (fragility, form δ/(1+δ) with δ = |test statistic − α-critical value|): CFQ, ANOVA-FQ (δ = |√(df_b·F) − √(df_b·F*)|), ZFQ, OFQ, SFQ, WFQ (generic Wald fallback; base metric WFS) — one construct instantiated per design; re-expresses the reported test statistic on a bounded SE/χ scale when count perturbation is unavailable.
 - **Distance-from-neutrality transform family** (robustness, form |g(θ)|/(1+|g(θ)|) with g a variance-stabilizing transform of the effect estimate θ): DTI (g = atanh, θ = r), ORQ (g = ln, θ = gOR), SRQ (g = ln, θ = HR), DNB (g = ln, θ = DOR) — one construct instantiated per design.
+- **Other design-native NBF robustness metrics**: MeCI (continuous two-group; |μ₁ − μ₂|/(|μ₁ − μ₂| + s₁ + s₂)), ANOVAη² (multi-group continuous), Proportion-NBF (single-arm benchmark).
 
 These groupings are organizational for the methods-note series and do not override any individual metric's canonical definition or NBF pairing stated elsewhere in this document.
 
@@ -1197,7 +1218,7 @@ Argues that the bidirectional fragility index fixes row margins and therefore se
 Open-source reference implementation containing FI, FQ, MFQ, GFI, GFQ, PFI, UFI, and RQ. Establishes computational standards for the core model-free fragility and robustness metrics currently available. Additional metrics (DFI/DFQ, CFS/CFQ, DNB, MeCI, DTI, ANOVA-FQ, ZFQ, ANOVAη²) were originally developed outside the core toolkit and are now integrated into this reference; software implementations will follow in subsequent toolkit releases.
 
 **Heston TF.** *Meaningful Change Index: A P-Value Independent Metric for Assessing Robustness and Fragility in Continuous Outcomes.* SSRN. 2025;5535978.  
-Defines the MeCI robustness metric for continuous outcomes as the minimum distance from group means to their distributional crossover point, normalized by combined standard deviations. Establishes MeCI as p-value independent and sample-size independent, and frames it as the robustness complement to CFQ for continuous-outcome trials. The canonical NBF implementation (this document, §4.3) applies an x/(1+x) bounding map to the primary-paper distance quantity for family consistency with RQ (binary) and DNB (diagnostic).
+Introduces the MeCI robustness metric for continuous outcomes as a p-value independent and sample-size independent complement to CFQ. The primary SSRN paper defined the raw distance via min(|μ₁ − c|, |μ₂ − c|) / √(s₁² + s₂²); effective v15.0.0, canon (§4.3) replaces that raw distance with the common standardized distance d = |μ₁ − c|/s₁ = |μ₂ − c|/s₂ = |μ₁ − μ₂|/(s₁ + s₂), yielding MeCI = d/(1 + d) = |μ₁ − μ₂|/(|μ₁ − μ₂| + s₁ + s₂), which eliminates heteroscedastic collapse when s₁ ≪ s₂ and aligns MeCI directly with the general NBF template.
 
 **Heston TF.** *The Global Fragility Index: A Path-Independent Measure of Statistical Fragility.* SSRN. 2025;5709162. doi:10.2139/ssrn.5709162  
 Defines the GFI framework for multinomial tables and proves path-independence of the global cell-move distance to the significance boundary. Basis for GFQ and the GFU unit.
@@ -1206,7 +1227,7 @@ Defines the GFI framework for multinomial tables and proves path-independence of
 Establishes MFQ as the allocation-fair fragility quotient for 2×2 trials, showing that FI should be normalized to the arm actually subjected to toggling. This resolves the long-standing imbalance and label-dependence of the Walsh-based FQ.
 
 **Heston TF.** *The Neutrality Boundary Framework: Quantifying Statistical Robustness Geometrically.* arXiv. 2025;2511.00982.  
-Introduces the NBF formulation nb = |T − T₀|/(|T − T₀| + S), establishing a unified 0–1 robustness scale for binary, diagnostic, correlation, and multi-group analyses. Provides the mathematical basis for RQ, DNB, DTI, Proportion-NBF, and ANOVAη². MeCI, the NBF robustness metric for continuous outcomes, uses a distributional crossover-point construction rather than the |T−T₀|/(|T−T₀|+S) template but shares the unified 0–1 family scaling via the x/(1+x) bounding map.
+Introduces the NBF formulation nb = |T − T₀|/(|T − T₀| + S), establishing a unified 0–1 robustness scale for binary, diagnostic, correlation, and multi-group analyses. Provides the mathematical basis for RQ, DNB, DTI, Proportion-NBF, and ANOVAη². Effective v15.0.0, MeCI (§4.3) also directly instantiates the general NBF template with T = μ₁ − μ₂, T₀ = 0, and S = s₁ + s₂.
 
 **Heston TF.** *Redefining significance: robustness and percent fragility indices in biomedical research.* *Stats.* 2024;7(2):537–48.  
 Develops PFI for fixed-margin designs and motivates the joint use of fragility (fr) and robustness (nb) as complementary evidence dimensions, anticipating the unified fragility–robustness system formalized in v9.0.
@@ -1230,6 +1251,17 @@ Source of the level-of-decision requirement for a MID: a change negligible for a
 Defines the Walsh FI and the canonical toggle rule on which MFQ is based.  
 
 ### Changelog
+
+**Version 15.0.0** (December 6, 2026)
+
+Major canon consolidation establishing the publication-ready specification (`FRAGILITY_METRICS.md` is the sole living canon; prior published articles stand untouched under the version current at publication):
+
+- **Upgraded MeCI (§4.3, §3.7 paired note) to eliminate heteroscedastic collapse.** Replaced the v10.0–v14.10.0 raw distance d = min(|μ₁ − c|, |μ₂ − c|) / √(s₁² + s₂²) with the common standardized distance to the equal-standardized-distance point c = (s₁·μ₂ + s₂·μ₁)/(s₁ + s₂): d = |μ₁ − c|/s₁ = |μ₂ − c|/s₂ = |μ₁ − μ₂| / (s₁ + s₂), yielding **MeCI = d / (1 + d) = |μ₁ − μ₂| / (|μ₁ − μ₂| + s₁ + s₂)**. Eliminates heteroscedastic collapse as s₁/s₂ → 0 (e.g., μ₁ = 0, s₁ = 0.01 vs μ₂ = 50, s₂ = 10 moves from 0.005 to 0.833), handles zero-SD boundary cases cleanly, maps equal-variance Cohen's d to d/2 (Cohen's d = 0.5 → MeCI = 0.200; d = 1.0 → MeCI = 0.333), and directly instantiates the general NBF template |T − T₀|/(|T − T₀| + S) with T = μ₁ − μ₂, T₀ = 0, and S = s₁ + s₂. Supersedes SSRN 5535978 and v10.0–v14.10.0 values.
+- **Upgraded ANOVA-FQ (§3.8) to √(df_b·F) (χ-scale) geometry.** Replaced ANOVA-FS = |√F − √F*| with **ANOVA-FS = |√(df_b·F) − √(df_b·F*)|**, ANOVA-FQ = ANOVA-FS / (1 + ANOVA-FS). Unchanged for k = 2 (df_b = 1), preserving exact reduction to CFQ; eliminates 1/√df_b scale compression for k > 2 (e.g., df_b = 10, df_w = 1000, F = 5.0, p = 4.10 × 10⁻⁷ moves from ANOVA-FS = 0.880, ANOVA-FQ = 0.468 [unstable] to ANOVA-FS = 2.781, ANOVA-FQ = 0.736 [stable], with fr = 0.5 now crossed at p = 0.0020 instead of p = 4.34 × 10⁻⁸). Supersedes v10.0–v14.10.0 values for k > 2.
+- **Established two explicit operational tiers of fr**: **Tier 1 — geometric perturbation quotients** (GFQ, DFQ, BFQ, PFI, plus secondary MFQ/FDQ), which read count/table structure independently of p and carry the empirical "not a p-value in disguise" defense; versus **Tier 2 — test-statistic boundary-distance quotients** (the distance-to-critical-value family §3.7–3.12: CFQ, ANOVA-FQ, ZFQ, OFQ, SFQ, WFQ), which re-express the reported test statistic on a bounded SE/χ scale when count-level perturbation is unavailable without raw data (analogous to NNT for ARR and NNR for RF). Documented that on the z-scale (ZFQ, OFQ, SFQ, WFQ, crit = 1.96), `fr < 0.5` (δ < 1) is mathematically equivalent to 0.0031 < p < 0.337 and nonsignificant fr is capped at 1.96/2.96 ≈ 0.662.
+- **Enforced strict geometric separation between the Statistical Layer (`RQ` bands / Verdict Layer) and the Clinical Layer (`MID`)**. Explicitly scoped the `RQ` tertiles (`< 0.075`, `0.075 to < 0.227`, `≥ 0.227`) as unstratified geometric benchmarks (`RQ = 4f(1 − f)·ARR`, so `near` includes balanced trials with ARR < 7.5%, NNT > 13.3); removed clinical-triviality judgments ("trivial effect", "negligible effect", "effect too small") from the Statistical Layer and Verdict Layer so `p-sig + near nb` routes clinical importance exclusively to the declared MID in the Clinical Layer.
+- **Clarified meta-analytic `wGFQ` (and `wFDQ`) scope and the 2×2 `GFQ` vs. `FD`/`FDQ` hierarchy.** Recorded `wGFQ = Σ(GFQ_i · w_i) = (Σ GFI_i)/(Σ N_j)` as **average component-trial fragility** rather than classification stability of the pooled meta-analytic p-value (pairing with `WFQ` from the pooled estimate + 95% CI when synthesis-level stability is also needed), and reconciled the Zuin et al. summary sentence (wGFQ = 1.9% and 2.3%). Distinguished `FD`'s **theoretical primacy** (unconstrained L1 envelope) from `GFQ`'s **operational primacy** (primary 2×2 `fr` coordinate pending empirical `FDQ` band validation).
+- **Reconciled cross-section editorial and table drift**: removed stale `/n_relevant` from the Part II `Proportion-NBF` row (matching §4.6), aligned Abstract `PFI` wording, updated front-matter native-metric and Part I robustness lists, tightened Part I p-value concept ("as extreme as, or more extreme than"), fixed the Part VIII Quick Reference footnote (`unstable+intermediate`) and RQ Key wording, expanded Part IX `ANOVA-FQ`, reconciled Part XI Metric Families, updated Heston (SSRN 5535978; arXiv 2511.00982) reference annotations, and synced `FRAGILITY_GLOSSARY.md` line-by-line to v15.0.0.
 
 **Version 14.10.0** (November 19, 2026)
 
