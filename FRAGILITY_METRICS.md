@@ -1226,6 +1226,9 @@ Defines the GFI framework for multinomial tables and proves path-independence of
 **Heston TF.** *The Modified-Arm Fragility Quotient: An Improved Metric for Assessing Robustness in Clinical Trials.* SSRN. 2025;5425334.  
 Establishes MFQ as the allocation-fair fragility quotient for 2×2 trials, showing that FI should be normalized to the arm actually subjected to toggling. This resolves the long-standing imbalance and label-dependence of the Walsh-based FQ.
 
+**Gillette JJ, Lu M, Tsybulnik DY, Heston TF.** *Arm-specific versus total-sample fragility quotients in large vessel vasculitis trials.* PLoS One. 2026;21(12):e0338876. doi:10.1371/journal.pone.0338876  
+Applied MFQ study in large vessel vasculitis trials: compares the modified-arm fragility quotient with the total-sample fragility quotient in 29 categorical outcomes from 18 trials, showing the two measures agree under equal allocation and diverge under unequal randomization.
+
 **Heston TF.** *The Neutrality Boundary Framework: Quantifying Statistical Robustness Geometrically.* arXiv. 2025;2511.00982.  
 Introduces the NBF formulation nb = |T − T₀|/(|T − T₀| + S), establishing a unified 0–1 robustness scale for binary, diagnostic, correlation, and multi-group analyses. Provides the mathematical basis for RQ, DNB, DTI, Proportion-NBF, and ANOVAη². Effective v15.0.0, MeCI (§4.3) also directly instantiates the general NBF template with T = μ₁ − μ₂, T₀ = 0, and S = s₁ + s₂.
 
