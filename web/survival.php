@@ -36,16 +36,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$page_title = 'Survival Analysis';
-$page_description = 'Free SFQ/SRQ calculator for survival outcomes. Enter a hazard ratio and its confidence interval to get the complete p-fr-nb evidence triplet: significance, fragility, and robustness.';
+$page_title = 'Survival Fragility Quotient (SFQ) in Clinical Trials: Calculator';
+$page_description = 'The Survival Fragility Quotient (SFQ) measures how stable a survival trial\'s significance classification is, from the hazard ratio and its confidence interval. Free SFQ/SRQ calculator.';
 $canonical_url = 'https://fragilitymetrics.org/survival.php';
 include 'includes/header.php';
 ?>
 
 <hgroup>
-    <h1>Complete Statistical Evidence Calculator</h1>
-    <p>Calculate p-fr-nb triplets for time-to-event outcomes reported as a hazard ratio</p>
+    <h1>Survival Fragility Quotient (SFQ) in clinical trials</h1>
+    <p>Complete statistical evidence (p-fr-nb) for time-to-event outcomes reported as a hazard ratio</p>
 </hgroup>
+
+<article id="definition">
+    <h2>What is the Survival Fragility Quotient (SFQ)?</h2>
+    <p id="sfq"><strong>The Survival Fragility Quotient (SFQ)</strong> is the fragility (fr) metric for time-to-event outcomes: the distance of the Cox z-statistic from the 1.96 significance boundary, rescaled to a 0-to-1 scale (SFQ = d / (1 + d), where d = ||z| − 1.96|). A higher SFQ means a more stable significance classification. SFQ is computed from a published hazard ratio and its confidence interval; no patient-level data are required.</p>
+    <p id="srq"><strong>The Survival Robustness Quotient (SRQ)</strong> is the robustness (nb) metric for time-to-event outcomes: the distance of the log hazard ratio from therapeutic neutrality (HR = 1), rescaled to a 0-to-1 scale (SRQ = |ln(HR)| / (1 + |ln(HR)|)). A higher SRQ means the estimate sits farther from neutrality. SRQ is computed from the hazard ratio alone.</p>
+    <p>Neither SFQ nor SRQ requires raw survival data, Kaplan-Meier curves, or censoring information. Definitions follow the <a href="documentation.php">documentation</a> and the <a href="statistical-fragility.php#survival">statistical fragility overview</a>.</p>
+</article>
 
 <div class="calc-tabs">
     Calculate CSE for: <a href="index.php">2x2 Trials</a> | <a href="survival.php" class="active">Survival</a>
