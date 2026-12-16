@@ -1,7 +1,7 @@
 <?php
 // statistical-fragility.php
 // GEO pillar page: statistical fragility, the fragility index, and complete p–fr–nb evidence.
-$page_title = 'What is Statistical Fragility?';
+$page_title = 'What is Statistical Fragility in Clinical Trials?';
 $page_description = 'Statistical fragility is the stability of a significance classification. The p–fr–nb triplet, fragility index, GFI, GFQ, RQ, NNR, and free calculators.';
 $canonical_url = 'https://fragilitymetrics.org/statistical-fragility.php';
 include 'includes/header.php';
@@ -13,12 +13,12 @@ include 'includes/header.php';
     {
       "@type": "TechArticle",
       "@id": "https://fragilitymetrics.org/statistical-fragility.php#article",
-      "headline": "What is statistical fragility?",
-      "name": "What is Statistical Fragility?",
+      "headline": "What is statistical fragility in clinical trials?",
+      "name": "What is Statistical Fragility in Clinical Trials?",
       "url": "https://fragilitymetrics.org/statistical-fragility.php",
       "description": "Statistical fragility is the stability of a significance classification. The p–fr–nb triplet, fragility index, GFI, GFQ, RQ, NNR, and free calculators.",
       "datePublished": "2026-11-22",
-      "dateModified": "2026-11-22",
+      "dateModified": "2026-12-15",
       "inLanguage": "en",
       "isAccessibleForFree": true,
       "author": {
@@ -276,7 +276,7 @@ include 'includes/header.php';
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "What is Statistical Fragility?",
+          "name": "What is Statistical Fragility in Clinical Trials?",
           "item": "https://fragilitymetrics.org/statistical-fragility.php"
         }
       ]
@@ -343,7 +343,7 @@ include 'includes/header.php';
 </style>
 
 <hgroup>
-    <h1>What is statistical fragility?</h1>
+    <h1>What is statistical fragility in clinical trials?</h1>
     <p>A guide to the p–fr–nb framework for complete statistical evidence in clinical trials.</p>
 </hgroup>
 
