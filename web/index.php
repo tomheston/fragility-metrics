@@ -122,8 +122,14 @@ include 'includes/header.php';
       "description": "Free calculator that reports the complete p-fr-nb evidence triplet for 2x2 independent binary outcome trials: statistical significance (p), fragility (fr), and robustness (nb).",
       "author": {
         "@type": "Person",
+        "@id": "https://orcid.org/0000-0002-5655-2512",
         "name": "Thomas F. Heston",
-        "url": "https://fragilitymetrics.org/about.php"
+        "honorificSuffix": "MD, FAAFP",
+        "url": "https://fragilitymetrics.org/about.php",
+        "sameAs": [
+          "https://orcid.org/0000-0002-5655-2512",
+          "https://github.com/tomheston"
+        ]
       }
     },
     {
