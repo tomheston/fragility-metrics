@@ -1,6 +1,8 @@
 <?php
 // about.php
 $page_title = 'About';
+$page_description = 'About Fragility Metrics and Thomas F. Heston, MD, FAAFP: mission, the p-fr-nb complete statistical evidence framework, mathematical foundation, and contact links.';
+$canonical_url = 'https://fragilitymetrics.org/about.php';
 include 'includes/header.php';
 ?>
 
@@ -27,5 +29,50 @@ include 'includes/header.php';
     ORCID: <a href="https://orcid.org/0000-0002-5655-2512" target="_blank">0000-0002-5655-2512</a><br/>
     DISCUSSION BOARD: <a href="https://github.com/tomheston/fragility-metrics/discussions/">GitHub Discussions</a></p>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": "https://fragilitymetrics.org/about.php#webpage",
+      "url": "https://fragilitymetrics.org/about.php",
+      "name": "About Fragility Metrics",
+      "description": "About Fragility Metrics and Thomas F. Heston, MD, FAAFP: mission, the p-fr-nb complete statistical evidence framework, mathematical foundation, and contact links.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://fragilitymetrics.org/#website",
+        "name": "Fragility Metrics",
+        "url": "https://fragilitymetrics.org/"
+      },
+      "mainEntity": {
+        "@id": "https://orcid.org/0000-0002-5655-2512"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0002-5655-2512",
+      "name": "Thomas F. Heston",
+      "honorificSuffix": "MD, FAAFP",
+      "url": "https://fragilitymetrics.org/about.php",
+      "sameAs": [
+        "https://orcid.org/0000-0002-5655-2512",
+        "https://github.com/tomheston"
+      ],
+      "affiliation": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Washington"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Washington State University"
+        }
+      ]
+    }
+  ]
+}
+</script>
 
- <?php include 'includes/footer.php'; ?>
+<?php include 'includes/footer.php'; ?>
