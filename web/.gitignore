@@ -1,6 +1,0 @@
-# Database credentials — never commit
-db_config.php
-
-# Server-generated files
-error_log
-cache/
