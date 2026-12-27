@@ -32,7 +32,7 @@
 #    verified upper bound (e.g. GFI <= X, FD <= Y) together with the proven
 #    lower-bound bracket (lb <= metric <= ub), never stalling or misleading.
 #
-# 4. CANON v14.10.0 ALIGNMENT:
+# 4. CANON v15.2.1 ALIGNMENT:
 #    - FDQ = min(1, FD / m) where m = min(n_A, n_B, a+c, b+d), with
 #      margin_limited flag (replaces legacy FD/N, retained as nGFQ alias).
 #    - Directional Fragility Distances: aFD (additions only) and dFD (deletions).
@@ -2523,14 +2523,17 @@ def compute_pfi_pearson(a, b, c, d, alpha=ALPHA):
     if base_sig:
         x_star = (math.copysign(target_D, D0) - D0) / N
         x_star = max(x_min, min(x_max, x_star))
+        return max(0.0, min(1.0, 4.0 * abs(x_star) / N))
     else:
         cands = []
         for sgn in (+1.0, -1.0):
             xc = (sgn * target_D - D0) / N
             if x_min <= xc <= x_max:
                 cands.append(abs(xc))
-        x_star = min(cands) if cands else max(abs(x_min), abs(x_max))
-    return max(0.0, min(1.0, 4.0 * abs(x_star) / N))
+        if not cands:
+            # Canon v15.2.1: unreachable fixed-margin path is assigned 1.0
+            return 1.0
+        return max(0.0, min(1.0, 4.0 * min(cands) / N))
 
 
 def compute_ufi_pfi(a, b, c, d, alpha=ALPHA):
@@ -2546,10 +2549,15 @@ def compute_ufi_pfi(a, b, c, d, alpha=ALPHA):
     chi2_0, p0 = chi2_p_pearson(a, b, c, d)
     chi2_critical = float(chi2.ppf(1.0 - alpha, df=1))
     sfm = None
-    if np.isfinite(chi2_0) and chi2_0 > 0:
-        sfm = (chi2_0 / chi2_critical) if p0 < alpha else (chi2_critical / chi2_0)
-        if sfm <= 1.0:
-            sfm = None
+    if np.isfinite(chi2_0):
+        if chi2_0 == 0.0:
+            sfm = float("inf")
+        elif chi2_0 > chi2_critical:
+            sfm = chi2_0 / chi2_critical
+        elif chi2_0 < chi2_critical:
+            sfm = chi2_critical / chi2_0
+        else:
+            sfm = 1.0
     ufi, x_walter, p_walter = compute_ufi_walter(a, b, c, d, alpha)
     ndi = compute_ndi(a, b, c, d)
     return {
@@ -2753,7 +2761,7 @@ def compute_rv(a, b, c, d, alpha=ALPHA):
 
 
 # ==============================================================================
-# INTERPRETATION & VERDICT LAYER (FRAGILITY_METRICS.md v14.10.0)
+# INTERPRETATION & VERDICT LAYER (FRAGILITY_METRICS.md v15.2.1)
 # ==============================================================================
 
 def classify_triplet(baseline_p, gfi, gfq, rq, alpha=ALPHA):
@@ -2767,7 +2775,7 @@ def classify_triplet(baseline_p, gfi, gfq, rq, alpha=ALPHA):
 
     if rq < 0.075:
         nb_band = "near"
-    elif rq <= 0.227:
+    elif rq < 0.227:
         nb_band = "intermediate"
     else:
         nb_band = "far"
@@ -2777,12 +2785,16 @@ def classify_triplet(baseline_p, gfi, gfq, rq, alpha=ALPHA):
     elif (sig and nb_band == "far") or ((not sig) and nb_band == "near"):
         concordance = "concordant"
     elif sig and nb_band == "near":
-        concordance = "discordant (significance without separation from neutrality)"
+        concordance = "discordant (significance with small absolute separation from neutrality)"
     else:
         concordance = "discordant (separation without significance)"
 
     if concordance == "concordant" and fr_band == "stable":
-        claim = "effect-exists claim supported (durable evidence)" if sig else "no-effect claim supported (durable evidence)"
+        claim = (
+            "effect-exists claim supported (durable evidence)"
+            if sig else
+            "stable nonsignificance near neutrality"
+        )
     else:
         reasons = []
         if fr_band == "unstable":
@@ -2810,7 +2822,11 @@ def _fmt_p(x):
 
 
 def _fmt_f(x, digits=4):
-    return "NA" if x is None else f"{x:.{digits}f}"
+    if x is None:
+        return "NA"
+    if math.isinf(x):
+        return "inf"
+    return f"{x:.{digits}f}"
 
 
 def _fmt_tbl(t):
@@ -2968,7 +2984,13 @@ def fragility_summary(a, b, c, d, alpha=ALPHA, time_limit=DEFAULT_TIME_LIMIT,
                 print(f"  Resampling Fragility (RF) : {res_rv['RV']:.4f} ({100.0 * res_rv['RV']:.1f}%)  | NNR = {nnr_s}  [{res_rv['method']}]")
             else:
                 print(f"  Resampling Fragility (RF) : NA ({res_rv['note']})")
-            sfm_s = f"{res_other['SFM']:.2f}x" if res_other["SFM"] is not None else "undefined"
+            sfm_val = res_other["SFM"]
+            if sfm_val is None:
+                sfm_s = "undefined"
+            elif math.isinf(sfm_val):
+                sfm_s = "inf"
+            else:
+                sfm_s = f"{sfm_val:.2f}x"
             print(f"  Scaling Fragility (SFM)   : {sfm_s}  (Pearson chi-square sample-size multiplier)")
 
             print("\nSECONDARY METRICS")
@@ -3096,8 +3118,18 @@ def run_regression_tests(verbose=True):
     ndi = compute_ndi(13, 87, 25, 75)
     if ndi["NDI"] != 6:
         raise RuntimeError(f"NDI regression failed at (13,87,25,75): got {ndi['NDI']}")
+    if compute_pfi_pearson(1, 49, 1, 49) != 1.0:
+        raise RuntimeError("PFI unreachable rule failed at (1,49,1,49).")
+    if compute_pfi_pearson(0, 2, 2, 1) != 1.0:
+        raise RuntimeError("PFI universal cap failed at (0,2,2,1).")
+    if not math.isinf(compute_ufi_pfi(10, 10, 10, 10)["SFM"]):
+        raise RuntimeError("SFM zero-chi2 infinity rule failed at (10,10,10,10).")
+    if classify_triplet(1.0, 7, 0.175, 0.0)["verdict"] != "stable nonsignificance near neutrality":
+        raise RuntimeError("v15.2.1 nonsignificant verdict rule failed.")
+    if classify_triplet(0.01, 5, 0.05, 0.227)["nb_band"] != "far":
+        raise RuntimeError("RQ >= 0.227 band boundary failed.")
     if verbose:
-        print(f"  [6/6] AF, RF, and NDI worked checks passed.")
+        print(f"  [6/6] AF, RF, NDI, PFI, SFM, and v15.2.1 verdict checks passed.")
         print(f"All regression tests passed in {time.perf_counter() - t0:.2f}s.")
 
 
