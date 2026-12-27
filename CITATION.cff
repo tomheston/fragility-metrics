@@ -13,8 +13,7 @@ abstract: >-
 authors:
   - family-names: Heston
     given-names: Thomas F.
-    orcid: "https://orcid.org/0000-0002-1895-651X"
-doi: 10.5281/zenodo.17254763
+    orcid: "https://orcid.org/0000-0002-5655-2512"
 identifiers:
   - type: doi
     value: 10.5281/zenodo.17254763
@@ -36,7 +35,7 @@ preferred-citation:
   authors:
     - family-names: Heston
       given-names: Thomas F.
-      orcid: "https://orcid.org/0000-0002-1895-651X"
+      orcid: "https://orcid.org/0000-0002-5655-2512"
       affiliation: "Department of Family Medicine, University of Washington, Seattle, Washington, USA"
   collection-title: "Emerging Trends in Pharmaceutical Sciences and Clinical Studies"
   collection-type: book
